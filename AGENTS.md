@@ -132,6 +132,10 @@ frontend/src/
 ### Cambios y colaboración
 - **No hagas commit ni push sin que te lo pidan.** Cuando lo pidan: mensaje en español con el tipo (`feat`, `fix`, ...) y el porqué.
   Prefiere ramas para cambios grandes; `main` despliega.
+- **Antes de cada commit, revisa las dependencias:** ejecuta `npm run check:deps` (también corre solo como hook `pre-commit`
+  en `.githooks/`; tras clonar, activa con `git config core.hooksPath .githooks`). Hostinger alerta por versiones vulnerables.
+  Si el paquete está en `overrides` del `package.json` raíz, **sube el override** (npm no lo actualiza solo) y luego `npm update <paquete>`.
+  No hagas commit con vulnerabilidades críticas; informa las altas.
 - No toques `.claude/`, `.env*` ni archivos de secretos en commits.
 - Cambios de base de datos: SQL manual aditivo en `backend/prisma/manual/` con su reversa en comentario; avisa que debe aplicarse a mano.
 - Documentación: este archivo y `docs/` son la fuente de verdad. Los `.md` sueltos de la raíz son históricos y pueden estar desactualizados.

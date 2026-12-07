@@ -1,0 +1,3 @@
+#!/bin/sh
+# Antes de cada commit: revisar versiones vulnerables de dependencias.
+sh scripts/check-deps.sh
