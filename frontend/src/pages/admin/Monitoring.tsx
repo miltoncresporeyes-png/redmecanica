@@ -68,33 +68,34 @@ const Monitoring: React.FC = () => {
   }
 
   return (
-    <div className="space-y-8 pb-12 font-sans">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-4 pb-8 font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Estado del Sistema</h1>
-          <p className="text-gray-500 mt-1">Telemetría y salud de la infraestructura en tiempo real.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Estado del Sistema</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Telemetría y salud de la infraestructura en tiempo real.</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-control text-xs font-black uppercase tracking-widest border border-emerald-100 shadow-sm">
-            <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-control text-[11px] font-bold uppercase tracking-wider border border-emerald-200/60 shadow-2xs">
+            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
             En Línea
           </div>
           <button 
             onClick={fetchMonitoringData}
-            className="p-3 bg-white border border-gray-200 rounded-control text-gray-600 hover:bg-gray-50 transition-all shadow-sm active:scale-95"
+            className="p-2 bg-white border border-slate-200 rounded-control text-slate-600 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+            title="Refrescar métricas"
           >
-            <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
+            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
         </div>
       </div>
 
       {/* Health Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <HealthCard 
           name="Base de Datos" 
           status={health?.services?.database} 
           icon={Database} 
-          details="SQLite (Local Dev)" 
+          details="PostgreSQL (Railway Prod)" 
         />
         <HealthCard 
           name="Servidor API" 
@@ -110,20 +111,20 @@ const Monitoring: React.FC = () => {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Memory Chart */}
-        <div className="lg:col-span-2 bg-white p-8 md:p-10 rounded-[40px] shadow-sm border border-gray-100 flex flex-col">
-           <div className="flex items-center justify-between mb-10">
+        <div className="lg:col-span-2 bg-white p-4 sm:p-5 rounded-card shadow-2xs border border-slate-200/80 flex flex-col justify-between">
+           <div className="flex items-center justify-between mb-4">
              <div>
-               <h3 className="text-2xl font-black text-gray-900 tracking-tight">Memoria del Proceso (RSS)</h3>
-               <p className="text-sm text-gray-400 font-medium">Uso dinámico de recursos en el servidor backend.</p>
+               <h3 className="text-base font-bold text-slate-900 tracking-tight">Memoria del Proceso (RSS)</h3>
+               <p className="text-xs text-slate-500 font-medium">Uso dinámico de recursos en el servidor backend.</p>
              </div>
-             <div className="w-14 h-14 bg-blue-50 rounded-card flex items-center justify-center text-blue-600 shadow-inner">
-               <HardDrive size={28} />
+             <div className="w-9 h-9 bg-blue-50 rounded-control flex items-center justify-center text-blue-600">
+               <HardDrive size={18} />
              </div>
            </div>
            
-           <div className="h-[350px] w-full flex-1">
+           <div className="h-[250px] w-full flex-1">
              <ResponsiveContainer width="100%" height="100%">
                <AreaChart data={uptimeHistory}>
                  <defs>
@@ -136,16 +137,16 @@ const Monitoring: React.FC = () => {
                  <XAxis dataKey="time" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#94A3B8', fontWeight: 600 }} />
                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#94A3B8', fontWeight: 600 }} unit="MB" />
                  <Tooltip 
-                   contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)', fontWeight: 'bold' }}
+                   contentStyle={{ borderRadius: '12px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', fontSize: '12px', fontWeight: 600 }}
                  />
-                 <Area type="monotone" dataKey="memory" stroke="#3B82F6" strokeWidth={4} fillOpacity={1} fill="url(#colorMem)" animationDuration={1000} />
+                 <Area type="monotone" dataKey="memory" stroke="#3B82F6" strokeWidth={3} fillOpacity={1} fill="url(#colorMem)" animationDuration={1000} />
                </AreaChart>
              </ResponsiveContainer>
            </div>
         </div>
 
         {/* Resources Summary */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
            <MetricSummaryCard 
              title="Carga de Datos" 
              value={metrics?.audit_logs_total || 0} 
@@ -161,25 +162,24 @@ const Monitoring: React.FC = () => {
              color="emerald"
            />
            
-           <div className="bg-[#0F172A] p-8 rounded-[32px] text-white overflow-hidden relative group mt-auto shadow-2xl shadow-indigo-500/10">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/30 transition-all"></div>
+           <div className="bg-slate-900 p-4 rounded-card text-white overflow-hidden relative group mt-auto shadow-sm border border-slate-800">
               <div className="relative z-10">
-                <p className="text-[10px] font-black text-blue-400 uppercase tracking-[0.3em]">Metadata de Sistema</p>
-                <div className="mt-6 space-y-4 font-mono text-[11px]">
-                   <div className="flex justify-between items-center pb-2 border-b border-gray-800">
-                     <span className="text-gray-500">Node Version:</span>
+                <p className="text-[10px] font-bold text-blue-400 uppercase tracking-widest">Metadata de Sistema</p>
+                <div className="mt-3 space-y-2 font-mono text-[11px]">
+                   <div className="flex justify-between items-center pb-1.5 border-b border-slate-800">
+                     <span className="text-slate-400">Node Version:</span>
                      <span className="font-bold">v20.11.0</span>
                    </div>
-                   <div className="flex justify-between items-center pb-2 border-b border-gray-800">
-                     <span className="text-gray-500">V8 Heap Limit:</span>
+                   <div className="flex justify-between items-center pb-1.5 border-b border-slate-800">
+                     <span className="text-slate-400">V8 Heap Limit:</span>
                      <span className="font-bold">4.0 GB</span>
                    </div>
-                   <div className="flex justify-between items-center pb-2 border-b border-gray-800">
-                     <span className="text-gray-500">Env Status:</span>
-                     <span className="text-emerald-400 font-black tracking-widest">STABLE</span>
+                   <div className="flex justify-between items-center pb-1.5 border-b border-slate-800">
+                     <span className="text-slate-400">Env Status:</span>
+                     <span className="text-emerald-400 font-bold tracking-wider">STABLE</span>
                    </div>
                    <div className="flex justify-between items-center">
-                     <span className="text-gray-500">Region:</span>
+                     <span className="text-slate-400">Region:</span>
                      <span className="font-bold">South-America</span>
                    </div>
                 </div>
@@ -193,40 +193,40 @@ const Monitoring: React.FC = () => {
 
 const HealthCard: React.FC<{name: string, status: string, icon: any, details: string}> = ({ name, status, icon: Icon, details }) => (
   <motion.div 
-    whileHover={{ y: -8, boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.05)' }}
-    className="bg-white p-7 rounded-[32px] shadow-sm border border-gray-100 transition-all group"
+    whileHover={{ y: -2 }}
+    className="bg-white p-4 rounded-card shadow-2xs border border-slate-200/80 transition-all group"
   >
-    <div className="flex items-center justify-between mb-6">
-      <div className="w-12 h-12 bg-gray-50 rounded-card flex items-center justify-center text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-500 transition-colors shadow-inner">
-        <Icon size={24} />
+    <div className="flex items-center justify-between mb-3">
+      <div className="w-9 h-9 bg-slate-50 rounded-control flex items-center justify-center text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+        <Icon size={18} />
       </div>
       <div className={cn(
-        "px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-sm",
-        status === 'UP' ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
+        "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 border",
+        status === 'UP' ? "bg-emerald-50 text-emerald-700 border-emerald-200/60" : "bg-red-50 text-red-700 border-red-200/60"
       )}>
-        <span className={cn("w-2 h-2 rounded-full", status === 'UP' ? "bg-emerald-500" : "bg-red-500")}></span>
+        <span className={cn("w-1.5 h-1.5 rounded-full", status === 'UP' ? "bg-emerald-500" : "bg-red-500")} />
         {status || 'OFFLINE'}
       </div>
     </div>
-    <h4 className="font-black text-gray-900 tracking-tight text-lg">{name}</h4>
-    <p className="text-[11px] text-gray-400 mt-1.5 font-bold italic opacity-80">{details}</p>
+    <h4 className="font-bold text-slate-900 tracking-tight text-sm">{name}</h4>
+    <p className="text-[11px] text-slate-400 mt-0.5 font-medium">{details}</p>
   </motion.div>
 );
 
 const MetricSummaryCard: React.FC<{title: string, value: number, label: string, icon: any, color: string}> = ({ title, value, label, icon: Icon, color }) => (
-  <div className="bg-white p-7 rounded-[32px] shadow-sm border border-gray-100 group transition-all hover:bg-gray-50/50">
-     <div className="flex items-center gap-5">
+  <div className="bg-white p-4 rounded-card shadow-2xs border border-slate-200/80 group transition-all hover:bg-slate-50/50">
+     <div className="flex items-center gap-3">
        <div className={cn(
-         "w-14 h-14 rounded-card flex items-center justify-center shadow-inner transform transition-transform group-hover:scale-110",
+         "w-10 h-10 rounded-control flex items-center justify-center shrink-0",
          color === 'blue' ? "bg-blue-50 text-blue-600" : "bg-emerald-50 text-emerald-600"
        )}>
-         <Icon size={28} />
+         <Icon size={20} />
        </div>
        <div>
-         <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">{title}</p>
-         <div className="flex items-baseline gap-2 mt-1">
-           <span className="text-3xl font-black text-gray-900 tracking-tighter">{value.toLocaleString()}</span>
-           <span className="text-[11px] font-bold text-gray-400 opacity-60 uppercase">{label}</span>
+         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{title}</p>
+         <div className="flex items-baseline gap-1.5 mt-0.5">
+           <span className="text-xl font-bold text-slate-900 tracking-tight">{value.toLocaleString()}</span>
+           <span className="text-[10px] font-semibold text-slate-400 uppercase">{label}</span>
          </div>
        </div>
      </div>

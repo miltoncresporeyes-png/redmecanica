@@ -104,91 +104,91 @@ const AuditLogs: React.FC = () => {
   const hasFilters = Boolean(search || action || from || to);
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-4 pb-8 font-sans">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl text-gray-900">Rastro de auditoría</h1>
-          <p className="text-gray-600 mt-1">Historial de acciones realizadas en la plataforma.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Rastro de auditoría</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Historial de acciones realizadas en la plataforma.</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={fetchLogs} className="btn-ghost !min-h-[40px] !py-2" aria-label="Actualizar">
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /> Actualizar
+          <button onClick={fetchLogs} className="btn-ghost !min-h-[34px] !py-1.5 !px-3 text-xs bg-white border border-slate-200 hover:bg-slate-50" aria-label="Actualizar">
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /> Actualizar
           </button>
-          <button onClick={exportCsv} disabled={total === 0} className="btn-primary !min-h-[40px] !py-2 disabled:opacity-50">
-            <Download className="w-4 h-4" aria-hidden="true" /> Exportar CSV
+          <button onClick={exportCsv} disabled={total === 0} className="btn-primary !min-h-[34px] !py-1.5 !px-3 text-xs disabled:opacity-50">
+            <Download className="w-3.5 h-3.5" aria-hidden="true" /> Exportar CSV
           </button>
         </div>
       </div>
 
       {/* Filtros */}
-      <div className="bg-white p-4 rounded-card border border-gray-200 grid gap-3 md:grid-cols-[1fr_auto_auto_auto_auto] items-end">
+      <div className="bg-white p-3 rounded-card border border-slate-200/80 shadow-2xs grid gap-2.5 md:grid-cols-[1fr_auto_auto_auto_auto] items-end text-xs">
         <div>
-          <label htmlFor="audit-search" className="block text-xs font-semibold text-gray-600 mb-1">Buscar</label>
-          <div className="flex items-center gap-2 bg-gray-50 px-3 rounded-control border border-gray-200">
-            <Search className="w-4 h-4 text-gray-400" aria-hidden="true" />
-            <input id="audit-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Acción, recurso o ID de usuario…" className="bg-transparent border-none focus:outline-none text-sm w-full" />
+          <label htmlFor="audit-search" className="block text-[11px] font-semibold text-slate-600 mb-1">Buscar</label>
+          <div className="flex items-center gap-2 bg-slate-50 px-2.5 py-1.5 rounded-control border border-slate-200/80">
+            <Search className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            <input id="audit-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Acción, recurso o ID de usuario…" className="bg-transparent border-none focus:outline-hidden text-xs w-full text-slate-800 placeholder-slate-400 font-medium" />
           </div>
         </div>
         <div>
-          <label htmlFor="audit-action" className="block text-xs font-semibold text-gray-600 mb-1">Acción</label>
-          <select id="audit-action" value={action} onChange={(e) => setAction(e.target.value)} className="input-market !w-full md:!w-52">
+          <label htmlFor="audit-action" className="block text-[11px] font-semibold text-slate-600 mb-1">Acción</label>
+          <select id="audit-action" value={action} onChange={(e) => setAction(e.target.value)} className="input-market !w-full md:!w-44 text-xs py-1.5 px-2.5">
             <option value="">Todas</option>
             {actions.map((a) => <option key={a} value={a}>{a}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="audit-from" className="block text-xs font-semibold text-gray-600 mb-1">Desde</label>
-          <input id="audit-from" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="input-market" />
+          <label htmlFor="audit-from" className="block text-[11px] font-semibold text-slate-600 mb-1">Desde</label>
+          <input id="audit-from" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="input-market text-xs py-1.5 px-2.5" />
         </div>
         <div>
-          <label htmlFor="audit-to" className="block text-xs font-semibold text-gray-600 mb-1">Hasta</label>
-          <input id="audit-to" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="input-market" />
+          <label htmlFor="audit-to" className="block text-[11px] font-semibold text-slate-600 mb-1">Hasta</label>
+          <input id="audit-to" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="input-market text-xs py-1.5 px-2.5" />
         </div>
-        <button onClick={clearFilters} disabled={!hasFilters} className="btn-ghost !min-h-[44px] disabled:opacity-40">Limpiar</button>
+        <button onClick={clearFilters} disabled={!hasFilters} className="btn-ghost !min-h-[34px] !py-1.5 !px-3 text-xs disabled:opacity-40 bg-white border border-slate-200">Limpiar</button>
       </div>
 
-      <div className="bg-white rounded-card border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-card border border-slate-200/80 shadow-2xs overflow-hidden">
         {error ? (
-          <p role="alert" className="p-6 text-sm text-red-600">{error}</p>
+          <p role="alert" className="p-4 text-xs text-rose-600">{error}</p>
         ) : loading && logs.length === 0 ? (
-          <p className="p-6 text-sm text-gray-500">Cargando…</p>
+          <p className="p-4 text-xs text-slate-500">Cargando…</p>
         ) : logs.length === 0 ? (
-          <p className="p-12 text-sm text-gray-500 text-center">No hay registros{hasFilters ? ' con esos filtros' : ''}.</p>
+          <p className="p-8 text-xs text-slate-500 text-center">No hay registros{hasFilters ? ' con esos filtros' : ''}.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider">
-                  <th scope="col" className="px-6 py-4 font-semibold">Acción</th>
-                  <th scope="col" className="px-6 py-4 font-semibold">Recurso</th>
-                  <th scope="col" className="px-6 py-4 font-semibold">Usuario</th>
-                  <th scope="col" className="px-6 py-4 font-semibold">Origen</th>
-                  <th scope="col" className="px-6 py-4 font-semibold">Fecha</th>
+                <tr className="bg-slate-50/70 border-b border-slate-100 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
+                  <th scope="col" className="px-4 py-2.5">Acción</th>
+                  <th scope="col" className="px-4 py-2.5">Recurso</th>
+                  <th scope="col" className="px-4 py-2.5">Usuario</th>
+                  <th scope="col" className="px-4 py-2.5">Origen</th>
+                  <th scope="col" className="px-4 py-2.5">Fecha</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-blue-50/30">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <span className={`w-9 h-9 rounded-control flex items-center justify-center shrink-0 ${actionTone(log.action)}`} aria-hidden="true">
-                          <ShieldAlert className="w-4 h-4" />
+                  <tr key={log.id} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2">
+                        <span className={`w-7 h-7 rounded-control flex items-center justify-center shrink-0 ${actionTone(log.action)}`} aria-hidden="true">
+                          <ShieldAlert className="w-3.5 h-3.5" />
                         </span>
-                        <span className="text-sm font-bold text-gray-900">{log.action}</span>
+                        <span className="text-xs font-bold text-slate-900">{log.action}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-700">
+                    <td className="px-4 py-2.5 text-xs text-slate-700">
                       {log.resource}
-                      {log.resourceId && <span className="ml-2 text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded font-mono">#{log.resourceId.split('-')[0]}</span>}
+                      {log.resourceId && <span className="ml-1.5 text-[10px] bg-slate-100 text-slate-600 px-1 py-0.5 rounded font-mono">#{log.resourceId.split('-')[0]}</span>}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-700">
-                      <span className="inline-flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />{log.userId ? `${log.userId.split('-')[0]}…` : 'SISTEMA'}</span>
+                    <td className="px-4 py-2.5 text-xs text-slate-700">
+                      <span className="inline-flex items-center gap-1.5"><User className="w-3 h-3 text-slate-400" aria-hidden="true" />{log.userId ? `${log.userId.split('-')[0]}…` : 'SISTEMA'}</span>
                     </td>
-                    <td className="px-6 py-4 text-xs text-gray-600">
-                      <p className="inline-flex items-center gap-1.5"><Globe className="w-3 h-3" aria-hidden="true" />{log.ipAddress || 'IP desconocida'}</p>
-                      <p className="inline-flex items-center gap-1.5 max-w-[200px] truncate" title={log.userAgent || ''}><Monitor className="w-3 h-3 shrink-0" aria-hidden="true" /><span className="truncate">{log.userAgent || 'Navegador desconocido'}</span></p>
+                    <td className="px-4 py-2.5 text-xs text-slate-600">
+                      <p className="inline-flex items-center gap-1.5"><Globe className="w-3 h-3 text-slate-400" aria-hidden="true" />{log.ipAddress || 'IP desconocida'}</p>
+                      <p className="inline-flex items-center gap-1.5 max-w-[180px] truncate" title={log.userAgent || ''}><Monitor className="w-3 h-3 shrink-0 text-slate-400" aria-hidden="true" /><span className="truncate">{log.userAgent || 'Navegador desconocido'}</span></p>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-700 whitespace-nowrap">
+                    <td className="px-4 py-2.5 text-xs text-slate-700 whitespace-nowrap">
                       {new Date(log.createdAt).toLocaleString('es-CL', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </td>
                   </tr>
@@ -198,14 +198,14 @@ const AuditLogs: React.FC = () => {
           </div>
         )}
 
-        <div className="px-6 py-4 bg-gray-50 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100">
-          <p className="text-sm text-gray-600">
+        <div className="px-4 py-2.5 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 text-xs text-slate-600">
+          <p>
             {total === 0 ? '0 registros' : `Mostrando ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} de ${total}`}
           </p>
-          <div className="flex items-center gap-2">
-            <button disabled={page <= 1 || loading} onClick={() => setPage(page - 1)} aria-label="Página anterior" className="btn-ghost !min-h-[40px] !px-3 disabled:opacity-40"><ChevronLeft className="w-4 h-4" aria-hidden="true" /></button>
-            <span className="text-sm text-gray-600 min-w-[90px] text-center">Página {page} de {pages}</span>
-            <button disabled={page >= pages || loading} onClick={() => setPage(page + 1)} aria-label="Página siguiente" className="btn-ghost !min-h-[40px] !px-3 disabled:opacity-40"><ChevronRight className="w-4 h-4" aria-hidden="true" /></button>
+          <div className="flex items-center gap-1.5">
+            <button disabled={page <= 1 || loading} onClick={() => setPage(page - 1)} aria-label="Página anterior" className="btn-ghost !min-h-[30px] !py-1 !px-2.5 disabled:opacity-40 text-xs"><ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" /></button>
+            <span className="text-xs text-slate-600 min-w-[80px] text-center">Página {page} de {pages}</span>
+            <button disabled={page >= pages || loading} onClick={() => setPage(page + 1)} aria-label="Página siguiente" className="btn-ghost !min-h-[30px] !py-1 !px-2.5 disabled:opacity-40 text-xs"><ChevronRight className="w-3.5 h-3.5" aria-hidden="true" /></button>
           </div>
         </div>
       </div>

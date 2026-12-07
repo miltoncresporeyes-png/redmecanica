@@ -153,7 +153,7 @@ const ProviderReview: React.FC = () => {
     };
 
     return (
-      <span className={`px-2 py-1 text-[10px] font-black uppercase tracking-widest rounded-full border ${styles[status] || styles.PENDING}`}>
+      <span className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border ${styles[status] || styles.PENDING}`}>
         {labels[status] || status}
       </span>
     );
@@ -170,37 +170,38 @@ const ProviderReview: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-12 font-sans">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-4 pb-8 font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Gestión de Prestadores</h1>
-          <p className="text-gray-500 mt-1">Administra y verifica todos los prestadores de servicio.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Gestión de Prestadores</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Administra y verifica todos los prestadores de servicio.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button 
             onClick={fetchProviders}
-            className="p-3 bg-white border border-gray-200 rounded-control text-gray-600 hover:bg-gray-50 transition-all shadow-sm"
+            className="p-2 bg-white border border-slate-200 rounded-control text-slate-600 hover:bg-slate-50 transition-all shadow-2xs"
+            title="Actualizar lista"
           >
-            <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
+            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
-          <div className="px-4 py-2 bg-blue-50 text-blue-700 rounded-control text-xs font-black uppercase tracking-widest border border-blue-100">
+          <div className="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-control text-[11px] font-bold uppercase tracking-wider border border-blue-100/80">
              {pagination.total} Prestadores
           </div>
         </div>
       </div>
 
       {/* Filtros */}
-      <div className="bg-white p-4 rounded-card border border-gray-100 shadow-sm">
-        <div className="flex flex-wrap gap-4 items-center">
-          <div className="flex items-center gap-2">
-            <Filter size={16} className="text-gray-400" />
-            <span className="text-sm font-medium text-gray-600">Filtros:</span>
+      <div className="bg-white p-3 rounded-card border border-slate-200/80 shadow-2xs">
+        <div className="flex flex-wrap gap-2.5 items-center">
+          <div className="flex items-center gap-1.5 text-slate-600">
+            <Filter size={14} className="text-slate-400" />
+            <span className="text-xs font-semibold">Filtros:</span>
           </div>
           
           <select
             value={filters.status}
             onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-            className="px-3 py-2 border border-gray-200 rounded-control text-sm focus:ring-2 focus:ring-blue-500"
+            className="px-2.5 py-1.5 border border-slate-200 rounded-control text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden bg-white font-medium"
           >
             <option value="ALL">Todos los estados</option>
             <option value="ACTIVE">Publicados (sin verificar)</option>
@@ -214,7 +215,7 @@ const ProviderReview: React.FC = () => {
           <select
             value={filters.type}
             onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-            className="px-3 py-2 border border-gray-200 rounded-control text-sm focus:ring-2 focus:ring-blue-500"
+            className="px-2.5 py-1.5 border border-slate-200 rounded-control text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden bg-white font-medium"
           >
             <option value="">Todos los tipos</option>
             <option value="MECHANIC">Mecánico</option>
@@ -225,124 +226,124 @@ const ProviderReview: React.FC = () => {
 
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 placeholder="Buscar por nombre, email, RUT o comuna..."
                 value={filters.search}
                 onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-control text-sm focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-8 pr-3 py-1.5 border border-slate-200 rounded-control text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden placeholder-slate-400 font-medium"
               />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-card shadow-2xs border border-slate-200/80 overflow-hidden">
         {providers.length === 0 && !loading ? (
-          <div className="p-20 text-center flex flex-col items-center justify-center">
-            <div className="w-16 h-16 bg-gray-100 text-gray-400 rounded-full flex items-center justify-center mb-4">
-               <UserCheck size={32} />
+          <div className="p-12 text-center flex flex-col items-center justify-center">
+            <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mb-3">
+               <UserCheck size={24} />
             </div>
-            <h3 className="text-xl font-bold text-gray-900">No se encontraron Prestadores</h3>
-            <p className="text-gray-400 mt-2 font-medium">Intenta ajustar los filtros de búsqueda.</p>
+            <h3 className="text-base font-bold text-slate-900">No se encontraron Prestadores</h3>
+            <p className="text-xs text-slate-500 mt-1">Intenta ajustar los filtros de búsqueda.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50/50">
-                  <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Proveedor</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Tipo</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Ubicación</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Estado</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Rendimiento</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Suscripción</th>
-                  <th className="px-6 py-4 text-right text-[10px] font-black text-gray-400 uppercase tracking-widest">Acciones</th>
+                <tr className="bg-slate-50/70 border-b border-slate-100">
+                  <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Proveedor</th>
+                  <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tipo</th>
+                  <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Ubicación</th>
+                  <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estado</th>
+                  <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Rendimiento</th>
+                  <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Suscripción</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-wider">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-50">
+              <tbody className="divide-y divide-slate-100">
                 {providers.map((p, index) => (
                   <motion.tr 
                     key={p.id}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: index * 0.03 }}
-                    className="hover:bg-gray-50/50 transition-all"
+                    transition={{ delay: index * 0.02 }}
+                    className="hover:bg-slate-50/60 transition-colors"
                   >
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-control bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-lg">
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-control bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs shrink-0">
                           {p.user.name?.charAt(0) || '?'}
                         </div>
-                        <div className="space-y-0.5">
-                          <p className="text-sm font-bold text-gray-900 leading-none">{p.user.name}</p>
-                          <p className="text-[11px] text-gray-400 font-medium">{p.user.email}</p>
+                        <div className="space-y-0.5 min-w-0">
+                          <p className="text-xs font-bold text-slate-900 leading-tight truncate">{p.user.name}</p>
+                          <p className="text-[11px] text-slate-400 font-medium truncate">{p.user.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4">
-                      <span className="text-[10px] font-black uppercase text-gray-500 bg-gray-100 px-2 py-1 rounded-md tracking-widest border border-gray-200">
+                    <td className="px-4 py-2.5">
+                      <span className="text-[10px] font-semibold uppercase text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md tracking-wider border border-slate-200/60">
                         {getTypeLabel(p.type)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-4 py-2.5 text-xs text-slate-600">
                       {p.commune || 'N/A'}, {p.region || ''}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-2.5">
                       {getStatusBadge(p.status)}
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="text-sm">
-                          <span className="font-bold text-gray-900">{p.completedJobs || p._count?.jobs || 0}</span>
-                          <span className="text-gray-400 text-xs ml-1">jobs</span>
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2 text-xs">
+                        <div>
+                          <span className="font-bold text-slate-900">{p.completedJobs || p._count?.jobs || 0}</span>
+                          <span className="text-slate-400 text-[11px] ml-1">jobs</span>
                         </div>
                         {p.rating > 0 && (
-                          <div className="flex items-center gap-1">
-                            <span className="text-amber-500">★</span>
-                            <span className="text-sm font-bold text-gray-900">{p.rating.toFixed(1)}</span>
+                          <div className="flex items-center gap-0.5">
+                            <span className="text-amber-500 text-[11px]">★</span>
+                            <span className="font-bold text-slate-800 text-[11px]">{p.rating.toFixed(1)}</span>
                           </div>
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-2.5">
                       {p.subscription ? (
-                        <div className="text-sm">
-                          <span className={`font-bold ${p.subscription.plan === 'PROFESSIONAL' ? 'text-purple-600' : p.subscription.plan === 'YEARLY' ? 'text-blue-600' : 'text-gray-600'}`}>
+                        <div className="text-xs">
+                          <span className={`font-semibold ${p.subscription.plan === 'PROFESSIONAL' ? 'text-purple-600' : p.subscription.plan === 'YEARLY' ? 'text-blue-600' : 'text-slate-600'}`}>
                             {p.subscription.plan === 'PROFESSIONAL' ? 'Pro' : p.subscription.plan === 'YEARLY' ? 'Anual' : 'Mensual'}
                           </span>
-                          <span className="text-gray-400 text-xs ml-1">• {p.subscription.status}</span>
+                          <span className="text-slate-400 text-[11px] ml-1">• {p.subscription.status}</span>
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-400">Sin plan</span>
+                        <span className="text-[11px] text-slate-400">Sin plan</span>
                       )}
                     </td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                    <td className="px-4 py-2.5 text-right">
+                      <div className="flex items-center justify-end gap-1">
                         <button 
                           onClick={() => setSelectedProvider(p)}
-                          className="p-2 text-blue-600 hover:bg-blue-50 rounded-control transition-all"
+                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-control transition-colors"
                           title="Ver detalles"
                         >
-                          <Eye size={16} />
+                          <Eye size={15} />
                         </button>
                         {(p.status === 'ACTIVE' || p.status === 'APPROVED') && (
                           <button 
                             onClick={() => handleAction(p.id, 'suspend')}
-                            className="p-2 text-amber-600 hover:bg-amber-50 rounded-control transition-all"
+                            className="p-1.5 text-amber-600 hover:bg-amber-50 rounded-control transition-colors"
                             title="Suspender"
                           >
-                            <PauseCircle size={16} />
+                            <PauseCircle size={15} />
                           </button>
                         )}
                         {p.status === 'SUSPENDED' && (
                           <button 
                             onClick={() => handleAction(p.id, 'reactivate')}
-                            className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-control transition-all"
+                            className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-control transition-colors"
                             title="Reactivar"
                           >
-                            <PlayCircle size={16} />
+                            <PlayCircle size={15} />
                           </button>
                         )}
                       </div>
@@ -356,7 +357,7 @@ const ProviderReview: React.FC = () => {
 
         {/* Paginación */}
         {pagination.totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+          <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <p className="text-sm text-gray-500">
               Página {pagination.page} de {pagination.totalPages}
             </p>

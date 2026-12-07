@@ -117,105 +117,106 @@ const Jobs: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-12 font-sans">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-4 pb-8 font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Gestión Operativa</h1>
-          <p className="text-gray-500 mt-1">Monitoreo de servicios activos, diagnósticos y finalizaciones.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Gestión Operativa</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Monitoreo de servicios activos, diagnósticos y finalizaciones.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button 
             onClick={fetchJobs}
-            className="p-3 bg-white border border-gray-200 rounded-control text-gray-600 hover:bg-gray-50 transition-all shadow-sm"
+            className="p-2 bg-white border border-slate-200 rounded-control text-slate-600 hover:bg-slate-50 transition-all shadow-2xs"
+            title="Actualizar lista"
           >
-            <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
+            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
-          <div className="px-4 py-2 bg-blue-50 text-blue-700 rounded-control text-xs font-black uppercase tracking-widest border border-blue-100">
+          <div className="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-control text-[11px] font-bold uppercase tracking-wider border border-blue-100/80">
              {jobs.length} Servicios
           </div>
         </div>
       </div>
 
-      <div className="bg-white p-4 rounded-[24px] shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 items-center">
-        <div className="flex-1 flex items-center gap-3 bg-gray-50 px-4 py-2.5 rounded-control border border-gray-100 w-full font-medium">
-          <Search size={18} className="text-gray-400" />
+      <div className="bg-white p-3 rounded-card border border-slate-200/80 shadow-2xs flex flex-col md:flex-row gap-2.5 items-center">
+        <div className="flex-1 flex items-center gap-2.5 bg-slate-50 px-3 py-1.5 rounded-control border border-slate-200/80 w-full font-medium">
+          <Search size={15} className="text-slate-400" />
           <input 
             type="text" 
             placeholder="Buscar por ID, Patente o Estado..." 
-            className="bg-transparent border-none focus:outline-none text-sm w-full"
+            className="bg-transparent border-none focus:outline-hidden text-xs w-full text-slate-800 placeholder-slate-400"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-3 w-full md:w-auto">
+        <div className="flex items-center gap-2 w-full md:w-auto">
           <label htmlFor="job-status" className="sr-only">Filtrar por estado</label>
-          <select id="job-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input-market !w-auto">
+          <select id="job-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input-market !w-auto text-xs py-1.5 px-2.5">
             <option value="">Todos los estados</option>
             {Object.entries(STATUS_LABEL).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
           </select>
-          <button onClick={exportCsv} disabled={filteredJobs.length === 0} className="btn-ghost !min-h-[44px] disabled:opacity-40">
-            <Download size={16} aria-hidden="true" /> Exportar
+          <button onClick={exportCsv} disabled={filteredJobs.length === 0} className="btn-ghost !min-h-[34px] !py-1.5 !px-3 text-xs disabled:opacity-40 bg-white border border-slate-200 hover:bg-slate-50">
+            <Download size={14} aria-hidden="true" /> Exportar
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-card shadow-2xs border border-slate-200/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50/50">
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Servicio</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Vehículo</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Estado</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Asignación</th>
-                <th className="px-8 py-5 text-right text-[10px] font-black text-gray-400 uppercase tracking-widest">Flujo</th>
+              <tr className="bg-slate-50/70 border-b border-slate-100">
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Servicio</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Vehículo</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estado</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Asignación</th>
+                <th className="px-4 py-2.5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-wider">Flujo</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-slate-100">
               <AnimatePresence mode="popLayout">
                 {filteredJobs.map((job, index) => (
                   <motion.tr 
                     key={job.id}
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.03 }}
-                    className="group hover:bg-gray-50/50 transition-all cursor-pointer"
+                    transition={{ delay: index * 0.02 }}
+                    className="group hover:bg-slate-50/60 transition-colors cursor-pointer"
                     onClick={() => fetchJobTimeline(job.id)}
                   >
-                    <td className="px-8 py-6">
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-control bg-blue-50 text-blue-600 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
-                          <Wrench size={20} />
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-control bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                          <Wrench size={16} />
                         </div>
                         <div>
-                          <p className="text-sm font-black text-gray-900 leading-none">{job.request?.service?.name || 'Servicio General'}</p>
-                          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tight mt-1">ID: #{job.id.substring(0,8)}</p>
+                          <p className="text-xs font-bold text-slate-900 leading-tight">{job.request?.service?.name || 'Servicio General'}</p>
+                          <p className="text-[10px] text-slate-400 font-medium uppercase tracking-tight mt-0.5">ID: #{job.id.substring(0,8)}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-8 py-6">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 text-xs font-bold text-gray-700">
-                          <Car size={14} className="text-gray-400" />
+                    <td className="px-4 py-2.5">
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                          <Car size={13} className="text-slate-400" />
                           {job.request?.vehicle?.licensePlate || 'S/P'}
                         </div>
-                        <p className="text-[10px] text-gray-400 font-medium ml-5">{job.request?.vehicle?.make} {job.request?.vehicle?.model}</p>
+                        <p className="text-[10px] text-slate-400 font-medium ml-4">{job.request?.vehicle?.make} {job.request?.vehicle?.model}</p>
                       </div>
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="px-4 py-2.5">
                        <StatusBadge status={job.status} />
                     </td>
-                    <td className="px-8 py-6">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500">
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">
                           {job.provider?.user?.name?.charAt(0) || 'T'}
                         </div>
-                        <span className="text-xs font-bold text-gray-600">{job.provider?.user?.name || 'Técnico Asignado'}</span>
+                        <span className="text-xs font-medium text-slate-700">{job.provider?.user?.name || 'Técnico Asignado'}</span>
                       </div>
                     </td>
-                    <td className="px-8 py-6 text-right">
-                       <button type="button" aria-label="Ver detalle del servicio" onClick={(e) => { e.stopPropagation(); fetchJobTimeline(job.id); }} className="p-2 text-blue-600 bg-blue-50 rounded-control hover:bg-blue-600 hover:text-white transition-all">
-                         <ChevronRight size={18} />
+                    <td className="px-4 py-2.5 text-right">
+                       <button type="button" aria-label="Ver detalle del servicio" onClick={(e) => { e.stopPropagation(); fetchJobTimeline(job.id); }} className="p-1.5 text-blue-600 bg-blue-50 rounded-control hover:bg-blue-600 hover:text-white transition-colors">
+                         <ChevronRight size={15} />
                        </button>
                     </td>
                   </motion.tr>

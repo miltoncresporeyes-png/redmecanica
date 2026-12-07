@@ -158,86 +158,87 @@ const SubscriptionsAdmin: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-12 font-sans">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-4 pb-8 font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Gestión de Suscripciones</h1>
-          <p className="text-gray-500 mt-1">Controla y gestiona los planes de los Prestadores.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Gestión de Suscripciones</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Controla y gestiona los planes de los Prestadores.</p>
         </div>
         <div className="flex gap-2">
-        <button onClick={exportCsv} disabled={subscriptions.length === 0} className="btn-ghost !min-h-[44px] disabled:opacity-40">
-          <Download size={16} aria-hidden="true" /> Exportar
-        </button>
-        <button
-          onClick={fetchSubscriptions}
-          className="p-3 bg-white border border-gray-200 rounded-control text-gray-600 hover:bg-gray-50 transition-all shadow-sm"
-        >
-          <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
-        </button>
+          <button onClick={exportCsv} disabled={subscriptions.length === 0} className="btn-ghost !min-h-[34px] !py-1.5 !px-3 text-xs disabled:opacity-40 bg-white border border-slate-200 hover:bg-slate-50">
+            <Download size={14} aria-hidden="true" /> Exportar
+          </button>
+          <button
+            onClick={fetchSubscriptions}
+            className="p-2 bg-white border border-slate-200 rounded-control text-slate-600 hover:bg-slate-50 transition-all shadow-2xs"
+            title="Actualizar lista"
+          >
+            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+          </button>
         </div>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
         <motion.div 
-          whileHover={{ y: -4 }}
-          className="bg-white p-6 rounded-card border border-gray-100 shadow-sm"
+          whileHover={{ y: -2 }}
+          className="bg-white p-4 rounded-card border border-slate-200/80 shadow-2xs"
         >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-control flex items-center justify-center">
-              <CreditCard size={20} />
+          <div className="flex items-center gap-2.5 mb-2">
+            <div className="w-8 h-8 bg-blue-50 text-blue-600 rounded-control flex items-center justify-center shrink-0">
+              <CreditCard size={16} />
             </div>
-            <span className="text-sm text-gray-500">Total Suscripciones</span>
+            <span className="text-xs font-medium text-slate-500">Total Suscripciones</span>
           </div>
-          <p className="text-3xl font-black text-gray-900">{pagination.total}</p>
+          <p className="text-xl sm:text-2xl font-black text-slate-900">{pagination.total}</p>
         </motion.div>
 
         <motion.div 
-          whileHover={{ y: -4 }}
-          className="bg-white p-6 rounded-card border border-gray-100 shadow-sm"
+          whileHover={{ y: -2 }}
+          className="bg-white p-4 rounded-card border border-slate-200/80 shadow-2xs"
         >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-control flex items-center justify-center">
-              <CheckCircle2 size={20} />
+          <div className="flex items-center gap-2.5 mb-2">
+            <div className="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-control flex items-center justify-center shrink-0">
+              <CheckCircle2 size={16} />
             </div>
-            <span className="text-sm text-gray-500">Activas</span>
+            <span className="text-xs font-medium text-slate-500">Activas</span>
           </div>
-          <p className="text-3xl font-black text-gray-900">{stats.active}</p>
+          <p className="text-xl sm:text-2xl font-black text-slate-900">{stats.active}</p>
         </motion.div>
 
         <motion.div 
-          whileHover={{ y: -4 }}
-          className="bg-white p-6 rounded-card border border-gray-100 shadow-sm"
+          whileHover={{ y: -2 }}
+          className="bg-white p-4 rounded-card border border-slate-200/80 shadow-2xs"
         >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-purple-50 text-purple-600 rounded-control flex items-center justify-center">
-              <TrendingUp size={20} />
+          <div className="flex items-center gap-2.5 mb-2">
+            <div className="w-8 h-8 bg-purple-50 text-purple-600 rounded-control flex items-center justify-center shrink-0">
+              <TrendingUp size={16} />
             </div>
-            <span className="text-sm text-gray-500">Ingresos Mensuales</span>
+            <span className="text-xs font-medium text-slate-500">Ingresos Mensuales</span>
           </div>
-          <p className="text-3xl font-black text-gray-900">{formatPrice(stats.monthlyRecurring)}</p>
+          <p className="text-xl sm:text-2xl font-black text-slate-900">{formatPrice(stats.monthlyRecurring)}</p>
         </motion.div>
 
         <motion.div 
-          whileHover={{ y: -4 }}
-          className="bg-white p-6 rounded-card border border-gray-100 shadow-sm"
+          whileHover={{ y: -2 }}
+          className="bg-white p-4 rounded-card border border-slate-200/80 shadow-2xs"
         >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-amber-50 text-amber-600 rounded-control flex items-center justify-center">
-              <DollarSign size={20} />
+          <div className="flex items-center gap-2.5 mb-2">
+            <div className="w-8 h-8 bg-amber-50 text-amber-600 rounded-control flex items-center justify-center shrink-0">
+              <DollarSign size={16} />
             </div>
-            <span className="text-sm text-gray-500">Ingresos Totales</span>
+            <span className="text-xs font-medium text-slate-500">Ingresos Totales</span>
           </div>
-          <p className="text-3xl font-black text-gray-900">{formatPrice(stats.revenue)}</p>
+          <p className="text-xl sm:text-2xl font-black text-slate-900">{formatPrice(stats.revenue)}</p>
         </motion.div>
       </div>
 
       {/* Filtros */}
-      <div className="bg-white p-4 rounded-card border border-gray-100 shadow-sm flex gap-4">
+      <div className="bg-white p-3 rounded-card border border-slate-200/80 shadow-2xs flex gap-2.5">
         <select
           value={filters.status}
           onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-          className="px-3 py-2 border border-gray-200 rounded-control text-sm focus:ring-2 focus:ring-blue-500"
+          className="px-2.5 py-1.5 border border-slate-200 rounded-control text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden bg-white font-medium"
         >
           <option value="ALL">Todos los estados</option>
           <option value="ACTIVE">Activas</option>
@@ -248,7 +249,7 @@ const SubscriptionsAdmin: React.FC = () => {
         <select
           value={filters.plan}
           onChange={(e) => setFilters({ ...filters, plan: e.target.value })}
-          className="px-3 py-2 border border-gray-200 rounded-control text-sm focus:ring-2 focus:ring-blue-500"
+          className="px-2.5 py-1.5 border border-slate-200 rounded-control text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden bg-white font-medium"
         >
           <option value="">Todos los planes</option>
           <option value="MONTHLY">Mensual</option>
@@ -258,55 +259,55 @@ const SubscriptionsAdmin: React.FC = () => {
       </div>
 
       {/* Tabla */}
-      <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-card shadow-2xs border border-slate-200/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-gray-50/50">
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Proveedor</th>
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Plan</th>
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Estado</th>
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Monto</th>
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Renovación</th>
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Auto-Renew</th>
-                <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">Acciones</th>
+              <tr className="bg-slate-50/70 border-b border-slate-100">
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Proveedor</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Plan</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estado</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Monto</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Renovación</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Auto-Renew</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-slate-100">
               {subscriptions.map((sub, index) => (
                 <motion.tr 
                   key={sub.id}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: index * 0.03 }}
-                  className="hover:bg-gray-50/50"
+                  transition={{ delay: index * 0.02 }}
+                  className="hover:bg-slate-50/60 transition-colors"
                 >
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-2.5">
                     <div>
-                      <p className="font-bold text-gray-900">{sub.provider.user.name}</p>
-                      <p className="text-xs text-gray-400">{sub.provider.user.email}</p>
+                      <p className="text-xs font-bold text-slate-900 leading-tight">{sub.provider.user.name}</p>
+                      <p className="text-[11px] text-slate-400 font-medium">{sub.provider.user.email}</p>
                     </div>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-2.5">
                     {getPlanBadge(sub.plan)}
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-2.5">
                     {getStatusBadge(sub.status)}
                   </td>
-                  <td className="px-6 py-4 font-bold text-gray-900">
+                  <td className="px-4 py-2.5 text-xs font-bold text-slate-900">
                     {formatPrice(sub.amount)}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">
-                    <div className="flex items-center gap-2">
-                      <Calendar size={14} className="text-gray-400" />
+                  <td className="px-4 py-2.5 text-xs text-slate-600">
+                    <div className="flex items-center gap-1.5">
+                      <Calendar size={13} className="text-slate-400" />
                       {formatDate(sub.endDate)}
                     </div>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-2.5">
                     {sub.autoRenew ? (
-                      <CheckCircle2 size={18} className="text-emerald-500" />
+                      <CheckCircle2 size={16} className="text-emerald-500" />
                     ) : (
-                      <XCircle size={18} className="text-gray-300" />
+                      <XCircle size={16} className="text-slate-300" />
                     )}
                   </td>
                   <td className="px-6 py-4">

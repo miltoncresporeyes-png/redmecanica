@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import SEO from '../components/SEO';
+import ChilePhoneInput from '../components/common/ChilePhoneInput';
 import { sendContactMessage } from '../services/api';
-import { formatearWhatsAppChile, validarWhatsAppChile } from '../utils/phoneValidator';
+import { validarWhatsAppChile } from '../utils/phoneValidator';
 
 interface ContactProps {
   onClose: () => void;
@@ -11,7 +12,7 @@ const Contact: React.FC<ContactProps> = ({ onClose }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '+56 ',
+    phone: '',
     subject: 'general',
     message: '',
     honeypot: ''
@@ -50,17 +51,10 @@ const Contact: React.FC<ContactProps> = ({ onClose }) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    if (name === 'phone') {
-      setFormData({
-        ...formData,
-        phone: formatearWhatsAppChile(value)
-      });
-    } else {
-      setFormData({
-        ...formData,
-        [name]: value
-      });
-    }
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   return (
@@ -156,34 +150,23 @@ const Contact: React.FC<ContactProps> = ({ onClose }) => {
                     <label className="block text-sm font-medium text-gray-700">
                       WhatsApp / Teléfono
                     </label>
-                    {formData.phone && formData.phone.trim() !== '+56' && formData.phone.trim() !== '+56 ' && (
+                    {formData.phone && (
                       <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                         validarWhatsAppChile(formData.phone).isValid
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : 'bg-rose-50 text-rose-700 border border-rose-200'
                       }`}>
-                        {validarWhatsAppChile(formData.phone).isValid ? '✓ Válido (+56 9)' : '⚠ 9 dígitos requeridos'}
+                        {validarWhatsAppChile(formData.phone).isValid ? '✓ Válido' : '⚠ 8 dígitos requeridos'}
                       </span>
                     )}
                   </div>
-                  <input
-                    type="tel"
+                  <ChilePhoneInput
                     name="phone"
                     value={formData.phone}
-                    onChange={handleChange}
-                    onFocus={() => {
-                      if (!formData.phone || formData.phone.trim() === '') {
-                        setFormData((prev) => ({ ...prev, phone: '+56 ' }));
-                      }
-                    }}
-                    className={`w-full px-4 py-2 border rounded-control focus:ring-2 focus:outline-none transition-all ${
-                      formData.phone && formData.phone.trim() !== '+56' && !validarWhatsAppChile(formData.phone).isValid
-                        ? 'border-rose-400 bg-rose-50/20 focus:ring-rose-500'
-                        : 'border-gray-300 focus:ring-blue-500 focus:border-transparent'
-                    }`}
-                    placeholder="+56 9 8341 4730"
+                    onChange={(full) => setFormData((prev) => ({ ...prev, phone: full }))}
+                    hasError={Boolean(formData.phone && !validarWhatsAppChile(formData.phone).isValid)}
                   />
-                  {formData.phone && formData.phone.trim() !== '+56' && !validarWhatsAppChile(formData.phone).isValid && (
+                  {formData.phone && !validarWhatsAppChile(formData.phone).isValid && (
                     <p className="text-xs text-rose-600 mt-1 font-medium animate-fadeIn">
                       ⚠️ {validarWhatsAppChile(formData.phone).error}
                     </p>

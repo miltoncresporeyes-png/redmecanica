@@ -314,9 +314,9 @@ const ProviderSearch: React.FC = () => {
           </div>
 
           {/* Filtros secundarios */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-5">
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Región</label>
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Región</label>
               <select
                 value={filters.region}
                 onChange={(e) => setFilters({ ...filters, region: e.target.value, commune: '' })}
@@ -329,7 +329,7 @@ const ProviderSearch: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Tipo</label>
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Tipo</label>
               <select
                 value={filters.type}
                 onChange={(e) => setFilters({ ...filters, type: e.target.value, category: '' })}
@@ -342,7 +342,7 @@ const ProviderSearch: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Radio</label>
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Radio de búsqueda</label>
               <select
                 value={filters.radius}
                 onChange={(e) => setFilters({ ...filters, radius: e.target.value })}
@@ -350,29 +350,31 @@ const ProviderSearch: React.FC = () => {
               >
                 <option value="5">5 km</option>
                 <option value="10">10 km</option>
-                <option value="15">15 km</option>
+                <option value="15">15 km (Recomendado)</option>
                 <option value="30">30 km</option>
                 <option value="50">50 km</option>
               </select>
             </div>
-            <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-slate-50 border border-slate-200 rounded-control px-3 min-h-[44px]">
-              <input
-                type="checkbox"
-                checked={filters.certified}
-                onChange={(e) => setFilters({ ...filters, certified: e.target.checked })}
-                className="w-4 h-4 accent-primary rounded"
-              />
-              <span className="inline-flex items-center gap-1"><BadgeCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" /> Solo verificados</span>
-            </label>
-            <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-amber-50 border border-amber-200 rounded-control px-3 min-h-[44px]">
-              <input
-                type="checkbox"
-                checked={filters.featured}
-                onChange={(e) => setFilters({ ...filters, featured: e.target.checked })}
-                className="w-4 h-4 accent-amber-500 rounded"
-              />
-              <span className="inline-flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" aria-hidden="true" /> Solo destacados</span>
-            </label>
+            <div className="flex flex-col sm:flex-row gap-2 pt-6">
+              <label className="flex-1 flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-control px-3 min-h-[44px] transition-colors">
+                <input
+                  type="checkbox"
+                  checked={filters.certified}
+                  onChange={(e) => setFilters({ ...filters, certified: e.target.checked })}
+                  className="w-4 h-4 accent-primary rounded"
+                />
+                <span className="inline-flex items-center gap-1.5"><BadgeCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" /> Verificados</span>
+              </label>
+              <label className="flex-1 flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-amber-50/80 hover:bg-amber-100/60 border border-amber-200/80 rounded-control px-3 min-h-[44px] transition-colors">
+                <input
+                  type="checkbox"
+                  checked={filters.featured}
+                  onChange={(e) => setFilters({ ...filters, featured: e.target.checked })}
+                  className="w-4 h-4 accent-amber-500 rounded"
+                />
+                <span className="inline-flex items-center gap-1.5"><Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" aria-hidden="true" /> Destacados</span>
+              </label>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">

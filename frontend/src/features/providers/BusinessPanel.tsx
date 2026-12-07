@@ -4,6 +4,7 @@ import api from '../../lib/http';
 import CoverageDashboard from './CoverageDashboard';
 import VerificationCard from './VerificationCard';
 import ScheduleEditor from './ScheduleEditor';
+import ChilePhoneInput from '../../components/common/ChilePhoneInput';
 
 interface Props {
   provider: any;
@@ -86,16 +87,24 @@ const BusinessPanel: React.FC<Props> = ({ provider, onSaved, onUpgradePlan }) =>
           {FIELDS.map((f) => (
             <div key={f.key}>
               <label htmlFor={`bz-${f.key}`} className="block text-sm font-semibold text-slate-700 mb-1.5">{f.label}</label>
-              <input
-                id={`bz-${f.key}`}
-                type={f.type}
-                min={f.type === 'number' ? 0 : undefined}
-                max={f.type === 'number' ? 80 : undefined}
-                value={(form as any)[f.key]}
-                placeholder={f.placeholder}
-                onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
-                className="input-market"
-              />
+              {f.key === 'phone' ? (
+                <ChilePhoneInput
+                  id={`bz-${f.key}`}
+                  value={form.phone}
+                  onChange={(full) => setForm((prev) => ({ ...prev, phone: full }))}
+                />
+              ) : (
+                <input
+                  id={`bz-${f.key}`}
+                  type={f.type}
+                  min={f.type === 'number' ? 0 : undefined}
+                  max={f.type === 'number' ? 80 : undefined}
+                  value={(form as any)[f.key]}
+                  placeholder={f.placeholder}
+                  onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                  className="input-market"
+                />
+              )}
             </div>
           ))}
           <div>

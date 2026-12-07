@@ -7,6 +7,7 @@ import { ToastProvider } from '../contexts/ToastContext';
 import { ConfirmProvider } from '../contexts/ConfirmContext';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import ScrollToTop from '../components/ScrollToTop';
+import CanonicalLink from '../components/CanonicalLink';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
 
 // Layouts - Critical, load immediately
@@ -182,6 +183,7 @@ const App: React.FC = () => {
                     <ConfirmProvider>
                         <BrowserRouter>
                             <ScrollToTop />
+                            <CanonicalLink />
                             <AnalyticsProvider>
                                 <Routes>
                                     {/* Admin Routes - Separate lazy chunk */}

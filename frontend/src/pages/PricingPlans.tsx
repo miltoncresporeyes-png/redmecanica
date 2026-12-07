@@ -10,7 +10,7 @@ import LoginModal from '../features/auth/LoginModal';
 import { POPULAR_COMUNAS } from '../data/marketplace';
 
 interface PricingPlansProps {
-  onClose?: void;
+  onClose?: () => void;
   onSelectPlan?: (planId: string) => void;
   onNavigateToOnboarding?: () => void;
 }
@@ -234,13 +234,13 @@ const PricingPlans: React.FC<PricingPlansProps> = ({ onSelectPlan, onNavigateToO
           </p>
 
           {/* ¿Qué eres? */}
-          <div className="mt-8 bg-white border border-slate-200 p-1.5 rounded-card inline-flex w-full sm:w-auto shadow-sm" role="tablist" aria-label="Elige tu rol">
+          <div className="mt-8 bg-slate-100/80 p-1.5 rounded-card inline-flex w-full sm:w-auto border border-slate-200/80 shadow-xs" role="tablist" aria-label="Elige tu rol">
             <button
               role="tab"
               aria-selected={role === 'provider'}
               onClick={() => setRole('provider')}
-              className={`flex-1 sm:flex-none sm:px-8 py-3 text-xs sm:text-sm font-black uppercase tracking-wider rounded-control transition-all min-h-[44px] flex items-center justify-center gap-2 ${
-                role === 'provider' ? 'bg-slate-900 text-white shadow' : 'text-slate-400 hover:text-slate-600'
+              className={`flex-1 sm:flex-none sm:px-8 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider rounded-control transition-all min-h-[44px] flex items-center justify-center gap-2 ${
+                role === 'provider' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'
               }`}
             >
               <span aria-hidden>🔧</span> Soy prestador
@@ -249,8 +249,8 @@ const PricingPlans: React.FC<PricingPlansProps> = ({ onSelectPlan, onNavigateToO
               role="tab"
               aria-selected={role === 'driver'}
               onClick={() => setRole('driver')}
-              className={`flex-1 sm:flex-none sm:px-8 py-3 text-xs sm:text-sm font-black uppercase tracking-wider rounded-control transition-all min-h-[44px] flex items-center justify-center gap-2 ${
-                role === 'driver' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-slate-600'
+              className={`flex-1 sm:flex-none sm:px-8 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider rounded-control transition-all min-h-[44px] flex items-center justify-center gap-2 ${
+                role === 'driver' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'
               }`}
             >
               <span aria-hidden>🚗</span> Busco un servicio
@@ -259,18 +259,18 @@ const PricingPlans: React.FC<PricingPlansProps> = ({ onSelectPlan, onNavigateToO
 
           {role === 'provider' && (
           <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
-            <span className={`text-sm font-bold ${billingCycle === 'monthly' ? 'text-blue-600' : 'text-slate-400'}`}>Mensual</span>
+            <span className={`text-sm font-bold ${billingCycle === 'monthly' ? 'text-blue-600' : 'text-slate-500'}`}>Mensual</span>
             <button
               onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'annual' : 'monthly')}
-              className="relative w-14 h-7 bg-slate-200 rounded-full transition-colors min-h-[28px]"
+              className="relative w-14 h-7 bg-slate-300 rounded-full transition-colors min-h-[28px] focus:outline-none focus:ring-2 focus:ring-primary/40"
               role="switch"
               aria-checked={billingCycle === 'annual'}
               aria-label="Cambiar ciclo de facturación"
             >
               <span className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-200 ${billingCycle === 'annual' ? 'translate-x-7' : 'translate-x-0'}`} />
             </button>
-            <span className={`text-sm font-bold ${billingCycle === 'annual' ? 'text-blue-600' : 'text-slate-400'}`}>Anual</span>
-            <span className="bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase px-2 py-0.5 rounded-full ring-1 ring-emerald-200">
+            <span className={`text-sm font-bold ${billingCycle === 'annual' ? 'text-blue-600' : 'text-slate-500'}`}>Anual</span>
+            <span className="bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ring-1 ring-emerald-300">
               Ahorra 17%
             </span>
           </div>

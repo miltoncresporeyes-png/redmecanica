@@ -1,9 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router';
+import { Wrench, CheckCircle2, MapPin, ShieldCheck, ArrowRight, MessageCircle, AlertCircle } from 'lucide-react';
 import SEO from '../components/SEO';
+import ChilePhoneInput from '../components/common/ChilePhoneInput';
 import { MARKETPLACE_CATEGORIES } from '../data/marketplace';
 import { COMUNAS_POR_REGION } from '../data/autocompleteData';
-import { formatearWhatsAppChile, validarWhatsAppChile } from '../utils/phoneValidator';
+import { validarWhatsAppChile } from '../utils/phoneValidator';
 import { trackEvent } from '../lib/analytics';
 
 const ALL_COMUNAS: string[] = Array.from(new Set(Object.values(COMUNAS_POR_REGION).flat())).sort((a, b) =>
@@ -16,7 +18,7 @@ const ProviderLanding: React.FC = () => {
     businessName: '',
     categorySlug: '',
     commune: '',
-    phone: '+56 ',
+    phone: '',
     email: '',
     services: '',
   });
@@ -33,11 +35,7 @@ const ProviderLanding: React.FC = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    if (name === 'phone') {
-      setFormData((prev) => ({ ...prev, phone: formatearWhatsAppChile(value) }));
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -77,110 +75,119 @@ const ProviderLanding: React.FC = () => {
         canonicalUrl="https://redmecanica.cl/unete"
       />
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 -m-4 sm:-m-0 sm:rounded-card overflow-hidden">
-        <header className="container mx-auto px-4 py-6">
+        <header className="container mx-auto px-4 sm:px-6 py-6">
           <div className="flex justify-between items-center">
-            <button onClick={() => navigate('/')} className="flex items-center space-x-2" aria-label="Volver al inicio">
-              <span className="text-2xl">🔧</span>
-              <span className="text-2xl font-bold text-white">
-                Red<span className="text-yellow-300">Mecánica</span>
+            <button onClick={() => navigate('/')} className="flex items-center gap-2.5 text-left group" aria-label="Volver al inicio">
+              <span className="w-9 h-9 inline-flex items-center justify-center rounded-control bg-primary text-white shadow-sm shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+                <Wrench className="w-5 h-5 text-white" />
+              </span>
+              <span className="text-xl font-heading font-extrabold text-white tracking-tight">
+                Red<span className="text-blue-400">Mecánica</span>
               </span>
             </button>
-            <button onClick={() => navigate('/search')} className="text-white/70 hover:text-white text-sm font-semibold">
-              Ver directorio →
+            <button onClick={() => navigate('/search')} className="text-blue-200 hover:text-white text-sm font-semibold transition-colors flex items-center gap-1.5 touch-target">
+              <span>Ver directorio</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        <main className="container mx-auto px-4 pb-10">
-          <div className="grid lg:grid-cols-2 gap-8 items-start max-w-6xl mx-auto">
+        <main className="container mx-auto px-4 sm:px-6 pb-12">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start max-w-6xl mx-auto">
             {/* Propuesta */}
-            <div className="text-white pt-2">
-              <div className="inline-block bg-emerald-400/15 text-emerald-300 border border-emerald-300/20 px-4 py-1.5 rounded-full font-bold text-xs mb-5">
-                VITRINA GRATUITA · PUBLICA EN 2 MINUTOS
+            <div className="text-white pt-2 sm:pt-4">
+              <div className="inline-flex items-center gap-2 bg-emerald-400/15 text-emerald-300 border border-emerald-300/20 px-3.5 py-1 rounded-full font-bold text-xs mb-5">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>VITRINA GRATUITA · PUBLICA EN 2 MINUTOS</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold mb-4 leading-tight tracking-tight">
                 Aparece cuando busquen{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400">
                   en tu comuna
                 </span>
               </h1>
               <p className="text-blue-100/90 mb-6 max-w-lg text-sm sm:text-base leading-relaxed">
                 Los conductores buscan gratis por comuna y categoría. Tú promocionas tus servicios
-                y recibes el contacto <strong className="text-white">directo por WhatsApp</strong>, sin intermediarios ni comisión por contacto.
+                y recibes el contacto <strong className="text-white font-semibold">directo por WhatsApp</strong>, sin intermediarios ni comisiones.
               </p>
 
               <div className="space-y-3 mb-6">
                 {[
-                  { n: '1', t: 'Crea tu vitrina', d: 'Nombre, categoría, comuna, WhatsApp y servicios. 2 minutos.' },
+                  { n: '1', t: 'Crea tu vitrina', d: 'Nombre, categoría, comuna, WhatsApp y servicios en solo 2 minutos.' },
                   { n: '2', t: 'Aparece en el directorio', d: 'Te ordenamos primero en tu comuna cuando busquen tu categoría.' },
-                  { n: '3', t: 'Recibe contactos directos', d: 'El conductor te escribe por WhatsApp o te llama. Tú cierras el trato.' },
+                  { n: '3', t: 'Recibe contactos directos', d: 'El conductor te escribe por WhatsApp o te llama. Cierras el trato directo.' },
                 ].map((s) => (
-                  <div key={s.n} className="flex gap-3 bg-white/5 border border-white/10 rounded-card p-4">
-                    <div className="w-8 h-8 shrink-0 bg-yellow-400 text-blue-950 font-black rounded-full flex items-center justify-center text-sm">
+                  <div key={s.n} className="flex gap-3.5 bg-white/[0.07] border border-white/10 rounded-card p-4 items-start backdrop-blur-sm">
+                    <div className="w-7 h-7 shrink-0 bg-accent text-accent-foreground font-heading font-black rounded-full flex items-center justify-center text-xs shadow-sm mt-0.5">
                       {s.n}
                     </div>
                     <div>
-                      <p className="font-extrabold text-sm">{s.t}</p>
-                      <p className="text-blue-100/70 text-xs sm:text-sm">{s.d}</p>
+                      <p className="font-heading font-bold text-sm text-white mb-0.5">{s.t}</p>
+                      <p className="text-blue-100/75 text-xs sm:text-sm leading-relaxed">{s.d}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-white/5 border border-white/10 rounded-card p-4 text-xs sm:text-sm text-blue-100/80">
-                💰 <strong className="text-white">Modelo honesto:</strong> publicar y aparecer es gratis.
-                Si quieres destacar sobre tu competencia, hay planes de posicionamiento. Nunca pagas por cada contacto.
+              <div className="bg-white/[0.05] border border-white/10 rounded-card p-4 text-xs sm:text-sm text-blue-100/80 leading-relaxed">
+                <strong className="text-white font-semibold">Modelo transparente:</strong> publicar y recibir clientes es 100% gratuito.
+                Si deseas maximizar tu alcance frente a la competencia, puedes activar planes de posicionamiento opcionales. Nunca cobramos por contacto.
               </div>
             </div>
 
             {/* Form borrador */}
-            <div className="bg-white rounded-card shadow-2xl p-6 sm:p-8">
-              <h2 className="text-xl font-black text-gray-900">Crea tu borrador de vitrina</h2>
-              <p className="text-sm text-gray-500 mb-5">Te tomará 2 minutos. Después completas verificación.</p>
+            <div className="bg-white rounded-card shadow-2xl p-6 sm:p-8 border border-slate-100">
+              <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-slate-900 tracking-tight">Crea tu borrador de vitrina</h2>
+              <p className="text-sm text-slate-500 mb-6 mt-1">Te tomará solo 2 minutos. Luego puedes completar tu perfil.</p>
 
               {error && (
-                <div className="bg-red-50 border border-red-100 text-red-700 text-sm font-bold rounded-control p-3 mb-4">
-                  ⚠️ {error}
+                <div className="bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium rounded-control p-3.5 mb-5 flex items-start gap-2.5">
+                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                  <span>{error}</span>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1">Nombre de tu negocio *</label>
+                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Nombre de tu negocio *</label>
                   <input
                     name="businessName"
                     value={formData.businessName}
                     onChange={handleChange}
                     placeholder="Ej: Vulca El Rayo, Taller Martínez, Grúas Sur"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-control focus:border-blue-500 focus:outline-none"
+                    className="input-market"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1">Categoría principal *</label>
+                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Categoría principal *</label>
                   <div className="grid grid-cols-2 gap-2">
                     {MARKETPLACE_CATEGORIES.map((cat) => (
                       <button
                         key={cat.slug}
                         type="button"
                         onClick={() => setFormData((p) => ({ ...p, categorySlug: cat.slug }))}
-                        className={`text-left px-3 py-2 rounded-control border-2 text-sm font-bold transition-all ${
+                        className={`text-left px-3 py-2.5 rounded-control border text-xs sm:text-sm font-semibold transition-all min-h-[44px] flex items-center gap-2 ${
                           formData.categorySlug === cat.slug
-                            ? 'border-blue-600 bg-blue-50 text-blue-800'
-                            : 'border-gray-100 hover:border-blue-200 text-gray-600'
+                            ? 'border-primary bg-blue-50 text-primary shadow-xs ring-1 ring-primary/20'
+                            : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
                         }`}
                       >
-                        {cat.icon} {cat.label}
+                        <span className="text-base shrink-0">{cat.icon}</span>
+                        <span className="truncate">{cat.label}</span>
                       </button>
                     ))}
                   </div>
                   {selectedCategory && (
-                    <p className="text-xs text-blue-600 font-semibold mt-1">✓ {selectedCategory.shortDesc}</p>
+                    <p className="text-xs text-primary font-medium mt-1.5 flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
+                      <span>{selectedCategory.shortDesc}</span>
+                    </p>
                   )}
                 </div>
 
                 <div className="relative">
-                  <label className="block text-sm font-bold text-gray-700 mb-1">Comuna base *</label>
+                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Comuna base *</label>
                   <input
                     name="commune"
                     value={formData.commune}
@@ -188,31 +195,32 @@ const ProviderLanding: React.FC = () => {
                     onFocus={() => setCommuneFocus(true)}
                     onBlur={() => setTimeout(() => setCommuneFocus(false), 150)}
                     placeholder="Ej: Maipú"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-control focus:border-blue-500 focus:outline-none"
+                    className="input-market"
                     autoComplete="off"
                   />
                   {communeFocus && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-100 rounded-control shadow-xl z-50 max-h-60 overflow-y-auto overscroll-contain">
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-control shadow-xl z-50 max-h-60 overflow-y-auto overscroll-contain divide-y divide-slate-100">
                       {filteredComunas.map((c) => (
                         <button
                           key={c}
                           type="button"
                           onMouseDown={() => setFormData((p) => ({ ...p, commune: c }))}
-                          className="w-full text-left px-4 py-2 hover:bg-blue-50 text-sm font-medium text-gray-700"
+                          className="w-full text-left px-4 py-2.5 hover:bg-blue-50 text-sm font-medium text-slate-700 flex items-center gap-2 transition-colors"
                         >
-                          📍 {c}
+                          <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
+                          <span>{c}</span>
                         </button>
                       ))}
                     </div>
                   )}
-                  <p className="text-xs text-gray-400 mt-1">Aparecerás primero cuando busquen en {formData.commune || 'tu comuna'}.</p>
+                  <p className="text-xs text-slate-500 mt-1">Aparecerás primero cuando busquen en {formData.commune || 'tu comuna'}.</p>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-sm font-bold text-gray-700">WhatsApp *</label>
-                      {formData.phone && formData.phone.trim() !== '+56' && formData.phone.trim() !== '+56 ' && (
+                    <div className="flex justify-between items-center mb-1.5">
+                      <label className="block text-xs sm:text-sm font-bold text-slate-700">WhatsApp *</label>
+                      {formData.phone && (
                         <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                           validarWhatsAppChile(formData.phone).isValid
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -222,67 +230,59 @@ const ProviderLanding: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <input
-                      name="phone"
+                    <ChilePhoneInput
                       value={formData.phone}
-                      onChange={handleChange}
-                      onFocus={() => {
-                        if (!formData.phone || formData.phone.trim() === '') {
-                          setFormData((prev) => ({ ...prev, phone: '+56 ' }));
-                        }
-                      }}
-                      placeholder="+56 9 1234 5678"
-                      className={`w-full px-4 py-3 border-2 rounded-control focus:outline-none transition-all ${
-                        formData.phone && formData.phone.trim() !== '+56' && !validarWhatsAppChile(formData.phone).isValid
-                          ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500'
-                          : 'border-gray-200 focus:border-blue-500'
-                      }`}
+                      onChange={(full) => setFormData((prev) => ({ ...prev, phone: full }))}
+                      required
+                      hasError={Boolean(formData.phone && !validarWhatsAppChile(formData.phone).isValid)}
                     />
-                    {formData.phone && formData.phone.trim() !== '+56' && !validarWhatsAppChile(formData.phone).isValid && (
-                      <p className="text-xs text-rose-600 mt-1 font-medium animate-fadeIn">
-                        ⚠️ {validarWhatsAppChile(formData.phone).error}
+                    {formData.phone && !validarWhatsAppChile(formData.phone).isValid && (
+                      <p className="text-xs text-rose-600 mt-1 font-medium">
+                        {validarWhatsAppChile(formData.phone).error}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1">Email</label>
+                    <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Email</label>
                     <input
                       name="email"
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="tu@negocio.cl"
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-control focus:border-blue-500 focus:outline-none"
+                      className="input-market"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-1">¿Qué servicios promocionas?</label>
+                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">¿Qué servicios promocionas?</label>
                   <textarea
                     name="services"
                     value={formData.services}
                     onChange={handleChange}
                     rows={3}
-                    placeholder="Ej: pinchazos, cambio de neumáticos, balanceo, frenos…"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-control focus:border-blue-500 focus:outline-none"
+                    placeholder="Ej: frenos, scanner, tren delantero, mantenciones por kilometraje…"
+                    className="w-full px-4 py-2.5 border border-slate-300 rounded-control focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-sm text-slate-800 placeholder-slate-400"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-control font-black transition-all shadow-lg active:scale-[0.99]"
+                  className="btn-cta w-full !py-3.5 !text-base shadow-md font-heading"
                 >
-                  Continuar → completar verificación
+                  Continuar a completar perfil
+                  <ArrowRight className="w-5 h-5 ml-1" />
                 </button>
-                <p className="text-[11px] text-center text-gray-400">
-                  Al continuar aceptas términos y verificación de identidad. Sin tarjeta.
+                <p className="text-[11px] text-center text-slate-400">
+                  Al continuar aceptas nuestros términos y la verificación de identidad. No se requiere tarjeta de crédito.
                 </p>
               </form>
 
-              <div className="mt-4 pt-4 border-t border-gray-100 text-center">
-                <a href="https://wa.me/56983414730" className="text-sm font-bold text-emerald-600 hover:text-emerald-700">
-                  💬 ¿Dudas? Escríbenos por WhatsApp
+              <div className="mt-5 pt-4 border-t border-slate-100 text-center">
+                <a href="https://wa.me/56983414730" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700">
+                  <MessageCircle className="w-4 h-4" />
+                  <span>¿Tienes dudas? Escríbenos por WhatsApp</span>
                 </a>
               </div>
             </div>

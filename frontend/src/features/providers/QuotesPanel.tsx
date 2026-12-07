@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FileText, Inbox, Pencil, Trash2, X } from 'lucide-react';
+import { Clock, FileText, Inbox, MapPin, Pencil, Trash2, X } from 'lucide-react';
 import api from '../../lib/http';
 import { useToast } from '../../contexts/ToastContext';
 import { useConfirm } from '../../contexts/ConfirmContext';
@@ -30,6 +30,26 @@ const VALIDITY = [
 
 const clp = (n: number | undefined | null) => `$${Number(n || 0).toLocaleString('es-CL')}`;
 const errMsg = (e: any, fallback: string) => e?.response?.data?.error || e?.response?.data?.message || fallback;
+
+const timeAgo = (dateStr?: string) => {
+  if (!dateStr) return '';
+  const diffMs = Date.now() - new Date(dateStr).getTime();
+  if (isNaN(diffMs) || diffMs < 0) return 'Reciente';
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 2) return 'Hace un momento';
+  if (mins < 60) return `Hace ${mins} min`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `Hace ${hours} h`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return 'Ayer';
+  return `Hace ${days} días`;
+};
+
+const isRecent = (dateStr?: string) => {
+  if (!dateStr) return false;
+  const diffMs = Date.now() - new Date(dateStr).getTime();
+  return diffMs >= 0 && diffMs < 60 * 60 * 1000; // Menos de 1 hora
+};
 
 interface FormState {
   totalCost: string;
@@ -272,23 +292,49 @@ const QuotesPanel: React.FC<QuotesPanelProps> = ({ quotes, providerStatus, onCha
           <p className="text-sm text-slate-500 py-8 text-center">No hay solicitudes abiertas por ahora. Te mostraremos las nuevas aquí.</p>
         ) : (
           <ul className="divide-y divide-slate-100">
-            {open.map((job) => (
-              <li key={job.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="font-semibold text-sm text-slate-900">{jobTitle(job)}</p>
-                  <p className="text-sm text-slate-600 mt-0.5">
-                    {vehicleText(job) || 'Vehículo sin detalle'}
-                    {job.request?.user?.name ? ` · ${String(job.request.user.name).split(' ')[0]}` : ''}
-                  </p>
-                  {job.request?.problemDescription && (
-                    <p className="text-sm text-slate-500 mt-1 line-clamp-2">{job.request.problemDescription}</p>
-                  )}
-                </div>
-                <button type="button" onClick={() => setModal({ kind: 'new', job })} className="btn-cta !min-h-[40px] !py-2 shrink-0">
-                  <FileText className="w-4 h-4" aria-hidden="true" /> Cotizar
-                </button>
-              </li>
-            ))}
+            {open.map((job) => {
+              const reqDate = job.createdAt || job.request?.createdAt;
+              const fresh = isRecent(reqDate);
+              const commune = job.request?.commune || job.request?.location;
+              return (
+                <li key={job.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <p className="font-semibold text-sm text-slate-900">{jobTitle(job)}</p>
+                      {fresh && (
+                        <span className="inline-flex items-center text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                          🔥 Nueva
+                        </span>
+                      )}
+                      {reqDate && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                          <Clock className="w-3 h-3 text-slate-400" />
+                          {timeAgo(reqDate)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-slate-600 mt-0.5 flex flex-wrap items-center gap-x-2">
+                      <span>{vehicleText(job) || 'Vehículo sin detalle'}</span>
+                      {job.request?.user?.name && (
+                        <span className="text-slate-500">· {String(job.request.user.name).split(' ')[0]}</span>
+                      )}
+                      {commune && (
+                        <span className="inline-flex items-center gap-0.5 text-xs font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-control">
+                          <MapPin className="w-3 h-3 text-slate-400" />
+                          {commune}
+                        </span>
+                      )}
+                    </p>
+                    {job.request?.problemDescription && (
+                      <p className="text-sm text-slate-500 mt-1 line-clamp-2">{job.request.problemDescription}</p>
+                    )}
+                  </div>
+                  <button type="button" onClick={() => setModal({ kind: 'new', job })} className="btn-cta !min-h-[40px] !py-2 shrink-0">
+                    <FileText className="w-4 h-4" aria-hidden="true" /> Cotizar
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>}

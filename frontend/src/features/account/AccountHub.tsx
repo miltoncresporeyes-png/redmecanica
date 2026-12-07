@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router';
-import { Car, ClipboardList, FileText, Plus, Search, Star, Trash2, X } from 'lucide-react';
+import { Car, ClipboardList, FileText, MessageCircle, Phone, Plus, Search, Star, Trash2, X } from 'lucide-react';
 import api from '../../lib/http';
 import { useAuth } from '../../app/providers';
 import { readCache, writeCache } from '../../lib/cache';
 import { useToast } from '../../contexts/ToastContext';
 import { useConfirm } from '../../contexts/ConfirmContext';
+import ChilePhoneInput from '../../components/common/ChilePhoneInput';
 
 interface AccountHubProps {
   currentUser: any;
@@ -405,9 +406,16 @@ const AccountHub: React.FC<AccountHubProps> = ({ currentUser, onClose }) => {
                     <Car className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-slate-900 text-sm">{v.make} {v.model} {v.year ? `(${v.year})` : ''}</p>
-                      {v.licensePlate && <p className="text-xs text-slate-500">{v.licensePlate}</p>}
+                      {v.licensePlate && <p className="text-xs text-slate-500 font-mono">{v.licensePlate}</p>}
                     </div>
-                    <button onClick={() => handleDeleteVehicle(v)} aria-label={`Eliminar ${v.make} ${v.model}`} className="p-2 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-control min-h-[44px] min-w-[44px] flex items-center justify-center">
+                    <Link
+                      to={`/solicitar?make=${encodeURIComponent(v.make)}&model=${encodeURIComponent(v.model)}`}
+                      className="text-xs font-bold text-primary bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-control transition-colors min-h-[36px] inline-flex items-center gap-1 shrink-0"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Cotizar</span>
+                    </Link>
+                    <button onClick={() => handleDeleteVehicle(v)} aria-label={`Eliminar ${v.make} ${v.model}`} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-control min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors">
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </li>
@@ -494,6 +502,33 @@ const AccountHub: React.FC<AccountHubProps> = ({ currentUser, onClose }) => {
                       </button>
                     )}
 
+                    {job?.provider?.phone && ['CONFIRMED', 'PROVIDER_EN_ROUTE', 'PROVIDER_ARRIVED', 'DIAGNOSING', 'IN_PROGRESS'].includes(job.status) && (
+                      <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 p-3 rounded-control border border-blue-100">
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-slate-800">{job.provider.businessName || job.provider.user?.name}</p>
+                          <p className="text-[11px] text-slate-500">Prestador asignado · Contacto directo</p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <a
+                            href={`https://wa.me/${job.provider.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola, te contacto por mi solicitud de ${req.service?.name || 'servicio'} en RedMecánica.`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-whatsapp !min-h-[36px] !py-1.5 !px-3 text-xs"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5 mr-1" />
+                            WhatsApp
+                          </a>
+                          <a
+                            href={`tel:${job.provider.phone.replace(/\s+/g, '')}`}
+                            className="btn-ghost !min-h-[36px] !py-1.5 !px-3 text-xs bg-white border border-slate-200"
+                          >
+                            <Phone className="w-3.5 h-3.5 mr-1" />
+                            Llamar
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
                     {(canCancel || canRate) && (
                       <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 justify-end">
                         {canCancel && (
@@ -560,7 +595,11 @@ const AccountHub: React.FC<AccountHubProps> = ({ currentUser, onClose }) => {
             </div>
             <div>
               <label htmlFor="acc-phone" className="block text-sm font-semibold text-slate-700 mb-1">Teléfono (opcional)</label>
-              <input id="acc-phone" type="tel" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} className="input-market" placeholder="+56 9 1234 5678" />
+              <ChilePhoneInput
+                id="acc-phone"
+                value={form.phone}
+                onChange={(full) => setForm((f) => ({ ...f, phone: full }))}
+              />
             </div>
             <div>
               <label htmlFor="acc-email" className="block text-sm font-semibold text-slate-700 mb-1">Correo</label>

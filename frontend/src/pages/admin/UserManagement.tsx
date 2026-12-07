@@ -86,13 +86,13 @@ const UserManagement: React.FC = () => {
   });
 
   return (
-    <div className="space-y-8 pb-12 font-sans">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-4 pb-8 font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Gestión de Usuarios</h1>
-          <p className="text-gray-500 mt-1">Control de acceso, suspensión y perfiles de la plataforma.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Gestión de Usuarios</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Control de acceso, suspensión y perfiles de la plataforma.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => downloadCsv(`usuarios-${new Date().toISOString().slice(0, 10)}`, filteredUsers, [
               { header: 'Nombre', value: (u: any) => u.name },
@@ -103,38 +103,38 @@ const UserManagement: React.FC = () => {
               { header: 'Registrado', value: (u: any) => new Date(u.createdAt).toLocaleDateString('es-CL') },
             ])}
             disabled={filteredUsers.length === 0}
-            className="btn-ghost !min-h-[44px] disabled:opacity-40"
+            className="btn-ghost !min-h-[34px] !py-1.5 !px-3 text-xs disabled:opacity-40 bg-white border border-slate-200 hover:bg-slate-50"
           >
             Exportar CSV
           </button>
           <button
             onClick={fetchUsers}
-            className="p-3 bg-white border border-gray-200 rounded-control text-gray-600 hover:bg-gray-50 transition-all shadow-sm cursor-pointer"
+            className="p-2 bg-white border border-slate-200 rounded-control text-slate-600 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
             title="Actualizar lista"
           >
-            <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
+            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           </button>
         </div>
       </div>
 
-      <div className="bg-white p-4 rounded-[24px] shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 items-center">
-        <div className="flex-1 flex items-center gap-3 bg-gray-50 px-4 py-2.5 rounded-control border border-gray-100 w-full font-medium">
-          <Search size={18} className="text-gray-400" />
+      <div className="bg-white p-3 rounded-card border border-slate-200/80 shadow-2xs flex flex-col md:flex-row gap-2.5 items-center">
+        <div className="flex-1 flex items-center gap-2.5 bg-slate-50 px-3 py-1.5 rounded-control border border-slate-200/80 w-full font-medium">
+          <Search size={15} className="text-slate-400" />
           <input 
             type="text" 
             placeholder="Buscar por nombre o email..." 
-            className="bg-transparent border-none focus:outline-none text-sm w-full"
+            className="bg-transparent border-none focus:outline-hidden text-xs w-full text-slate-800 placeholder-slate-400"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-3 w-full md:w-auto">
-          <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-control px-3 py-2 text-sm font-bold text-gray-700">
-            <Filter size={16} className="text-gray-400" />
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-control px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <Filter size={14} className="text-slate-400" />
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="bg-transparent border-none focus:outline-none text-xs font-bold cursor-pointer"
+              className="bg-transparent border-none focus:outline-hidden text-xs font-semibold cursor-pointer text-slate-700"
             >
               <option value="ALL">Todos los roles</option>
               <option value="USER">Usuarios</option>
@@ -145,20 +145,20 @@ const UserManagement: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-card shadow-2xs border border-slate-200/80 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50/50">
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Usuario</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Rol</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Estado</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Actividad</th>
-                <th className="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">Registro</th>
-                <th className="px-8 py-5 text-center text-[10px] font-black text-gray-400 uppercase tracking-widest">Acciones</th>
+              <tr className="bg-slate-50/70 border-b border-slate-100">
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Usuario</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Rol</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estado</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Actividad</th>
+                <th className="px-4 py-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Registro</th>
+                <th className="px-4 py-2.5 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-slate-100">
               <AnimatePresence mode="popLayout">
                 {filteredUsers.map((user, index) => {
                   const isSuspended = user.status === 'SUSPENDED';
@@ -168,14 +168,14 @@ const UserManagement: React.FC = () => {
                   return (
                     <motion.tr 
                       key={user.id}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.03 }}
-                      className={`group hover:bg-gray-50/50 transition-all ${isSuspended ? 'bg-red-50/20' : ''}`}
+                      transition={{ delay: index * 0.02 }}
+                      className={`group hover:bg-slate-50/60 transition-colors ${isSuspended ? 'bg-red-50/20' : ''}`}
                     >
-                      <td className="px-8 py-6">
-                        <div className="flex items-center gap-4">
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-inner group-hover:scale-110 transition-transform ${
+                      <td className="px-4 py-2.5">
+                        <div className="flex items-center gap-2.5">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-2xs shrink-0 ${
                             isSuspended 
                               ? 'bg-red-100 text-red-600' 
                               : isDeleted
@@ -184,30 +184,30 @@ const UserManagement: React.FC = () => {
                           }`}>
                             {user.name?.charAt(0) || user.email.charAt(0).toUpperCase()}
                           </div>
-                          <div className="space-y-0.5">
-                            <p className="text-sm font-black text-gray-900 leading-none">
+                          <div className="space-y-0.5 min-w-0">
+                            <p className="text-xs font-bold text-slate-900 leading-tight truncate">
                               {user.name || 'Usuario Anónimo'}
                             </p>
-                            <div className="flex items-center gap-1.5 text-[11px] text-gray-400 font-medium">
+                            <div className="flex items-center gap-1 text-[11px] text-slate-400 font-medium truncate">
                               <Mail size={10} />
                               {user.email}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-8 py-6">
+                      <td className="px-4 py-2.5">
                         <span className={cn(
-                          "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 w-fit shadow-xs",
-                          user.role === 'ADMIN' ? 'bg-purple-100 text-purple-700' : 
-                          user.role === 'MECHANIC' ? 'bg-orange-100 text-orange-700' : 'bg-blue-50 text-blue-700'
+                          "px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1 w-fit",
+                          user.role === 'ADMIN' ? 'bg-purple-50 text-purple-700 border border-purple-200/60' : 
+                          user.role === 'MECHANIC' ? 'bg-orange-50 text-orange-700 border border-orange-200/60' : 'bg-blue-50 text-blue-700 border border-blue-200/60'
                         )}>
                           <Shield size={10} />
                           {user.role}
                         </span>
                       </td>
-                      <td className="px-8 py-6">
+                      <td className="px-4 py-2.5">
                         <span className={cn(
-                          "px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 w-fit",
+                          "px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1 w-fit border",
                           isSuspended ? 'bg-red-100 text-red-700' :
                           isDeleted ? 'bg-slate-100 text-slate-600' :
                           'bg-emerald-50 text-emerald-700'
@@ -215,33 +215,33 @@ const UserManagement: React.FC = () => {
                           {isSuspended ? '🚫 Suspendido' : isDeleted ? '⚪ Baja' : '✓ Activo'}
                         </span>
                       </td>
-                      <td className="px-8 py-6">
+                      <td className="px-4 py-2.5">
                         <div className="flex flex-col">
-                          <span className="text-sm font-bold text-gray-700 tracking-tight">{user._count?.serviceRequests || 0}</span>
-                          <span className="text-[10px] text-gray-400 font-bold uppercase">Solicitudes</span>
+                          <span className="text-xs font-bold text-slate-800 tracking-tight">{user._count?.serviceRequests || 0}</span>
+                          <span className="text-[10px] text-slate-400 font-medium">solicitudes</span>
                         </div>
                       </td>
-                      <td className="px-8 py-6 text-sm text-gray-500 font-bold tracking-tight">
-                         <div className="flex items-center gap-2">
-                           <Clock size={14} className="text-gray-300" />
+                      <td className="px-4 py-2.5 text-xs text-slate-500 font-medium">
+                         <div className="flex items-center gap-1.5">
+                           <Clock size={12} className="text-slate-400" />
                            {new Date(user.createdAt).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' })}
                          </div>
                       </td>
-                      <td className="px-8 py-6">
-                        <div className="flex items-center justify-center gap-2">
+                      <td className="px-4 py-2.5 text-center">
+                        <div className="flex items-center justify-center gap-1.5">
                           {!isDeleted && (
                             <button 
                               onClick={() => handleToggleSuspend(user)}
                               disabled={isBusy || user.role === 'ADMIN'}
-                              className={`p-2 rounded-control transition-all cursor-pointer flex items-center gap-1 text-xs font-bold ${
+                              className={`p-1.5 rounded-control transition-colors cursor-pointer flex items-center gap-1 text-xs font-semibold ${
                                 isSuspended 
                                   ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100' 
-                                  : 'text-red-600 hover:text-red-700 hover:bg-red-50'
+                                  : 'text-rose-600 hover:text-rose-700 hover:bg-rose-50'
                               } disabled:opacity-40 disabled:cursor-not-allowed`}
                               title={user.role === 'ADMIN' ? 'No se puede suspender administradores' : isSuspended ? 'Reactivar usuario' : 'Suspender usuario'}
                             >
-                              {isSuspended ? <UserCheck size={18} /> : <UserX size={18} />}
-                              <span className="hidden lg:inline">{isSuspended ? 'Reactivar' : 'Suspender'}</span>
+                              {isSuspended ? <UserCheck size={14} /> : <UserX size={14} />}
+                              <span className="hidden lg:inline text-[11px]">{isSuspended ? 'Reactivar' : 'Suspender'}</span>
                             </button>
                           )}
                         </div>

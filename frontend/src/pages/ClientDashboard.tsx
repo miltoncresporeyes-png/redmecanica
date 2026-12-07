@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import Card from '../components/common/Card';
+import ChilePhoneInput from '../components/common/ChilePhoneInput';
 import { validarRUT, formatearRUT, validarRUTDetalle } from '../utils/rutValidator';
-import { formatearWhatsAppChile, validarWhatsAppChile } from '../utils/phoneValidator';
+import { validarWhatsAppChile } from '../utils/phoneValidator';
 
 interface ClientDashboardProps {
   onClose?: () => void;
@@ -161,34 +162,23 @@ const ClientDashboard: React.FC<ClientDashboardProps> = ({ onClose }) => {
         <div>
           <div className="flex justify-between items-center mb-2">
             <label className="block text-sm font-medium text-gray-700">WhatsApp / Teléfono</label>
-            {editMode && userData.phone && userData.phone.trim() !== '+56' && userData.phone.trim() !== '+56 ' && (
+            {editMode && userData.phone && (
               <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                 validarWhatsAppChile(userData.phone).isValid
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                   : 'bg-rose-50 text-rose-700 border border-rose-200'
               }`}>
-                {validarWhatsAppChile(userData.phone).isValid ? '✓ Válido (+56 9)' : '⚠ 9 dígitos requeridos'}
+                {validarWhatsAppChile(userData.phone).isValid ? '✓ Válido' : '⚠ 8 dígitos requeridos'}
               </span>
             )}
           </div>
-          <input
-            type="tel"
+          <ChilePhoneInput
             value={userData.phone}
-            onChange={(e) => setUserData({ ...userData, phone: formatearWhatsAppChile(e.target.value) })}
-            onFocus={() => {
-              if (editMode && (!userData.phone || userData.phone.trim() === '')) {
-                setUserData((prev) => ({ ...prev, phone: '+56 ' }));
-              }
-            }}
+            onChange={(full) => setUserData({ ...userData, phone: full })}
             disabled={!editMode}
-            placeholder="+56 9 8341 4730"
-            className={`w-full p-3 border rounded-control transition-colors ${
-              editMode && userData.phone && userData.phone.trim() !== '+56' && !validarWhatsAppChile(userData.phone).isValid
-                ? 'border-rose-400 bg-rose-50/20'
-                : editMode ? 'border-blue-300 bg-white' : 'border-gray-200 bg-gray-50'
-            }`}
+            hasError={Boolean(editMode && userData.phone && !validarWhatsAppChile(userData.phone).isValid)}
           />
-          {editMode && userData.phone && userData.phone.trim() !== '+56' && !validarWhatsAppChile(userData.phone).isValid && (
+          {editMode && userData.phone && !validarWhatsAppChile(userData.phone).isValid && (
             <p className="text-xs text-rose-600 mt-1 font-medium">
               ⚠️ {validarWhatsAppChile(userData.phone).error}
             </p>

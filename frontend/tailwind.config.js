@@ -50,12 +50,12 @@ export default {
         },
       },
       borderRadius: {
-        // Sistema de 2 niveles: control (0.75rem) y card (1rem). 'full' para píldoras.
         control: "var(--radius)",
         card: "var(--radius-card)",
+        sm: "var(--radius-sm)",
+        xl: "var(--radius-xl)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",

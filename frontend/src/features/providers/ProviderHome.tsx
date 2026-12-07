@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, CircleDashed, Inbox, PartyPopper, PlayCircle, ShieldCheck, Star, Wrench } from 'lucide-react';
+import { ArrowRight, Check, CircleDashed, Copy, ExternalLink, Inbox, PartyPopper, PlayCircle, Share2, ShieldCheck, Star, Store, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMarket } from '../../config/market';
 import api from '../../lib/http';
@@ -43,8 +43,18 @@ const ProviderHome: React.FC<Props> = ({
   const { t } = useTranslation();
   const market = useMarket();
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
   const status: string = provider?.status || 'PENDING';
   const published = status === 'ACTIVE' || status === 'APPROVED';
+
+  const handleCopyLink = () => {
+    if (!provider?.id) return;
+    const url = `${window.location.origin}/proveedor/${provider.id}`;
+    navigator.clipboard.writeText(url);
+    setCopied(true);
+    addToast('Enlace de tu vitrina copiado al portapapeles.', 'success');
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   const dataDone = Boolean(provider?.businessName?.trim() && provider?.phone?.trim() && provider?.commune?.trim());
   const canPublish = status === 'PENDING';
@@ -218,6 +228,64 @@ const ProviderHome: React.FC<Props> = ({
       )}
       {engagement && engagement.contacts === 0 && engagement.views === 0 && (
         <p className="text-xs text-slate-500 -mt-3">Contamos las visitas a tu vitrina y los clics en WhatsApp y teléfono. Comparte tu enlace para empezar a recibirlos.</p>
+      )}
+
+      {/* 5) Comparte tu vitrina digital */}
+      {published && provider?.id && (
+        <section aria-labelledby="share-vitrina-title" className="bg-gradient-to-r from-blue-900 via-slate-900 to-indigo-950 rounded-card p-5 sm:p-6 text-white shadow-sm border border-blue-800/50">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 bg-blue-500/20 text-blue-200 border border-blue-400/30 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-2">
+                <Store className="w-3.5 h-3.5" />
+                <span>Tu vitrina digital</span>
+              </div>
+              <h3 id="share-vitrina-title" className="text-base sm:text-lg font-heading font-extrabold text-white tracking-tight">
+                {provider.businessName || 'Tu Negocio en RedMecánica'}
+              </h3>
+              <p className="text-xs sm:text-sm text-blue-100/80 mt-1 max-w-md">
+                Comparte tu enlace oficial para que tus clientes vean tus servicios, ubicación, fotos y te contacten directo por WhatsApp.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={`/proveedor/${provider.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost !text-white hover:!bg-white/10 !min-h-[40px] !py-2 text-xs sm:text-sm border border-white/20"
+              >
+                <ExternalLink className="w-4 h-4 mr-1.5" />
+                Ver vitrina
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="btn-cta !min-h-[40px] !py-2 text-xs sm:text-sm shadow-sm"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 mr-1.5" />
+                    ¡Copiado!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 mr-1.5" />
+                    Copiar enlace
+                  </>
+                )}
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`¡Hola! Revisa mi vitrina y servicios en RedMecánica: ${window.location.origin}/proveedor/${provider.id}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp !min-h-[40px] !py-2 text-xs sm:text-sm"
+                title="Compartir por WhatsApp"
+              >
+                <Share2 className="w-4 h-4 mr-1.5" />
+                Compartir
+              </a>
+            </div>
+          </div>
+        </section>
       )}
 
       {status === 'ACTIVE' && (

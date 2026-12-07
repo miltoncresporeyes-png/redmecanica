@@ -77,29 +77,29 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onSelect }) => {
     : null;
 
   return (
-    <Card className="card-market p-4 sm:p-5 overflow-hidden">
-      <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-        <button onClick={goToProfile} className="relative shrink-0 text-left min-h-[44px]" aria-label={`Ver perfil de ${provider.businessName || provider.user?.name || provider.name || 'prestador'}`}>
-          <span className="w-16 h-16 sm:w-20 sm:h-20 bg-blue-50 rounded-card flex items-center justify-center" aria-hidden>
+    <Card className="card-market p-5 sm:p-6 overflow-hidden">
+      <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+        <button onClick={goToProfile} className="relative shrink-0 text-left min-h-[44px] group" aria-label={`Ver perfil de ${provider.businessName || provider.user?.name || provider.name || 'prestador'}`}>
+          <span className="w-16 h-16 sm:w-20 sm:h-20 bg-blue-50/90 group-hover:bg-blue-100/80 rounded-card flex items-center justify-center transition-colors" aria-hidden>
             <TypeIcon type={provider.type} />
           </span>
           {verified && (
-            <span className="absolute -bottom-2 -left-2 bg-emerald-600 text-white w-6 h-6 rounded-full shadow-lg border-2 border-white flex items-center justify-center" title="Prestador verificado">
+            <span className="absolute -bottom-1 -right-1 bg-emerald-600 text-white w-6 h-6 rounded-full shadow-md border-2 border-white flex items-center justify-center" title="Prestador verificado">
               <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
           )}
         </button>
 
         <div className="flex-1 w-full min-w-0">
-          <div className="flex flex-wrap justify-between items-start mb-1 gap-2">
+          <div className="flex flex-wrap justify-between items-start mb-2 gap-2">
             <div className="min-w-0 flex-1">
-              <button onClick={goToProfile} className="text-left hover:text-primary min-h-[28px]">
-                <h3 className="text-slate-900 leading-tight truncate">
+              <button onClick={goToProfile} className="text-left hover:text-primary transition-colors min-h-[28px] block">
+                <h3 className="text-slate-900 font-heading font-extrabold text-base sm:text-lg leading-tight truncate">
                   {provider.businessName || provider.user?.name || provider.name || 'Prestador automotriz'}
                 </h3>
               </button>
-              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                <span className="bg-slate-900 text-white text-xs uppercase font-bold px-2 py-0.5 rounded tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 mt-2">
+                <span className="bg-slate-900 text-white text-[11px] uppercase font-bold px-2.5 py-0.5 rounded-sm tracking-wider">
                   {getTypeLabel(provider.type)}
                 </span>
                 {verified && (
@@ -108,44 +108,58 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onSelect }) => {
                   </span>
                 )}
                 {provider.plan && provider.plan !== 'FREE' && (
-                  <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-xs font-bold uppercase px-2 py-0.5 rounded border border-amber-200">
+                  <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-sm border border-amber-200">
                     <Star className="w-3 h-3 fill-amber-500 text-amber-500" aria-hidden="true" /> {provider.plan === 'PROFESSIONAL' ? 'Premium' : 'Destacado'}
                   </span>
                 )}
                 {specs.map((spec) => (
-                  <span key={spec} className="text-slate-600 text-xs font-semibold bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
+                  <span key={spec} className="text-slate-600 text-xs font-medium bg-slate-100/80 px-2.5 py-0.5 rounded-md border border-slate-200/60">
                     {spec}
                   </span>
                 ))}
               </div>
             </div>
 
-            <p className="flex items-center bg-amber-50 px-2 py-1 rounded-control border border-amber-100 shrink-0" aria-label={`Calificación ${(provider.rating || 0).toFixed(1)} de 5`}>
-              <Star className="w-4 h-4 fill-amber-400 text-amber-400 mr-1" aria-hidden="true" />
-              <span className="text-slate-800 font-bold text-sm">{(provider.rating || 0).toFixed(1)}</span>
+            <div className="flex items-center bg-amber-50 px-2.5 py-1 rounded-control border border-amber-200/60 shrink-0" aria-label={`Calificación ${(provider.rating || 0).toFixed(1)} de 5`}>
+              <Star className="w-4 h-4 fill-amber-400 text-amber-400 mr-1.5" aria-hidden="true" />
+              <span className="text-slate-900 font-extrabold text-sm">{(provider.rating || 0).toFixed(1)}</span>
               {!!provider.completedJobs && (
-                <span className="text-slate-500 text-xs ml-1">({provider.completedJobs})</span>
+                <span className="text-slate-500 text-xs ml-1 font-medium">({provider.completedJobs})</span>
               )}
-            </p>
+            </div>
           </div>
 
           {provider.bio && (
-            <p className="text-sm text-slate-600 mb-3 line-clamp-2 leading-relaxed">
+            <p className="text-sm text-slate-600 mb-3.5 line-clamp-2 leading-relaxed">
               {provider.bio}
             </p>
           )}
 
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-1.5 truncate"><MapPin className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />{provider.commune || 'Santiago'}{provider.region ? `, ${provider.region}` : ''}</span>
-            {provider.experience && <span className="inline-flex items-center gap-1.5"><Wrench className="w-4 h-4 text-slate-400" aria-hidden="true" />{provider.experience} años</span>}
-            {provider.distance !== undefined && !Number.isNaN(provider.distance) && (
-              <span className="inline-flex items-center gap-1 text-emerald-700 font-bold"><Zap className="w-4 h-4" aria-hidden="true" />A {provider.distance.toFixed(1)} km</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mb-4 text-xs sm:text-sm text-slate-500">
+            <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+              <MapPin className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+              {provider.commune || 'Santiago'}{provider.region ? `, ${provider.region}` : ''}
+            </span>
+            {provider.experience && (
+              <span className="inline-flex items-center gap-1.5">
+                <Wrench className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                {provider.experience} años exp.
+              </span>
             )}
-          </p>
+            {provider.distance !== undefined && !Number.isNaN(provider.distance) && (
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+                <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+                A {provider.distance.toFixed(1)} km
+              </span>
+            )}
+          </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-3 border-t border-slate-50">
-            <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-medium flex-1"><ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />Contacto directo y gratuito · sin cuenta</p>
-            <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3.5 border-t border-slate-100">
+            <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+              Contacto directo y gratuito · sin comisiones
+            </p>
+            <div className="flex items-center gap-2.5">
               {sanitizedPhone ? (
                 <button
                   type="button"
@@ -154,7 +168,7 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onSelect }) => {
                     trackProviderEvent(provider.id, 'WHATSAPP');
                     setIsLeadModalOpen(true);
                   }}
-                  className="btn-whatsapp !min-h-[40px] !py-2 cursor-pointer"
+                  className="btn-whatsapp !min-h-[42px] !py-2 !px-4 text-xs sm:text-sm cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
                 </button>
@@ -162,14 +176,14 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onSelect }) => {
                 <a
                   href={`tel:${provider.phone}`}
                   onClick={(e) => { e.stopPropagation(); trackProviderEvent(provider.id, 'CALL'); }}
-                  className="btn-whatsapp !min-h-[40px] !py-2"
+                  className="btn-whatsapp !min-h-[42px] !py-2 !px-4 text-xs sm:text-sm"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" /> {provider.phone}
                 </a>
               ) : null}
               <button
                 onClick={goToProfile}
-                className="btn-cta !min-h-[40px] !py-2"
+                className="btn-cta !min-h-[42px] !py-2 !px-4 text-xs sm:text-sm"
               >
                 Ver perfil
               </button>
