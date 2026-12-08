@@ -26,6 +26,7 @@ import geolocationRoutes from './routes/geolocation.js';
 import mapsRoutes from './routes/maps.js';
 import subscriptionsRoutes from './routes/subscriptions.js';
 import contactRoutes from './routes/contact.js';
+import mcpRoutes from './routes/mcp.js';
 import coverageRoutes from './routes/coverage.js';
 
 import { requestIdMiddleware, securityHeadersMiddleware } from './middlewares/securityHeaders.js';
@@ -229,6 +230,7 @@ app.use('/api/maps', mapsRoutes);
 app.use('/api/subscriptions', subscriptionsRoutes);
 app.use('/api/coverage', coverageRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/mcp', mcpRoutes);
 
 // Protected endpoint to view launch leads
 app.get('/api/public/launch-leads', requireAuth, requireRole(['ADMIN', 'SUPER_ADMIN']), async (req, res) => {

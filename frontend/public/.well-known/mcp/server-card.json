@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "redmecanica",
+    "title": "RedMecánica",
+    "version": "1.0.0"
+  },
+  "description": "Marketplace automotriz de Chile. Servidor MCP público y de solo lectura para buscar prestadores automotrices en Chile.",
+  "documentationUrl": "https://redmecanica.cl/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://backend-production-f294e.up.railway.app/mcp"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": ["search_providers", "get_provider", "get_site_info"],
+  "authentication": { "required": false }
+}

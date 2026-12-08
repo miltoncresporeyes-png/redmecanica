@@ -1,0 +1,28 @@
+# RedMecánica
+
+> Marketplace automotriz de Chile. Conecta a conductores con mecánicos a domicilio, talleres, grúas y auxilio, vulcanizaciones, electricidad automotriz y más. Buscar, comparar y contactar es gratis y sin cuenta; no se cobra comisión por servicios.
+
+RedMecánica publica vitrinas de prestadores automotrices por comuna. El conductor contacta directo por WhatsApp o teléfono. Los prestadores publican su vitrina gratis y pueden contratar planes de visibilidad.
+
+## Páginas principales
+- [Inicio](https://redmecanica.cl/): buscador de prestadores por comuna y servicio
+- [Buscar prestadores](https://redmecanica.cl/search): listado y filtros por comuna y categoría
+- [Solicitar un servicio](https://redmecanica.cl/solicitar): pedir cotizaciones
+- [Cómo funciona](https://redmecanica.cl/how-it-works): pasos para conductores y prestadores
+- [Blog](https://redmecanica.cl/blog): guías de mantenimiento y precios referenciales
+
+## Para prestadores
+- [Únete como prestador](https://redmecanica.cl/unete): publica tu vitrina gratis
+- [Planes y precios](https://redmecanica.cl/pricing): Vitrina Gratis, Destacado, Taller Premium y Empresarial
+- [Beneficios](https://redmecanica.cl/benefits)
+
+## Empresa y legal
+- [Sobre nosotros](https://redmecanica.cl/about)
+- [Contacto](https://redmecanica.cl/contact): contacto@redmecanica.cl · WhatsApp +56 9 8341 4730
+- [Preguntas frecuentes](https://redmecanica.cl/faq)
+- [Términos y condiciones](https://redmecanica.cl/terms)
+- [Política de privacidad](https://redmecanica.cl/privacy)
+
+## Máquinas
+- [Sitemap](https://redmecanica.cl/sitemap.xml)
+- [MCP Server Card](https://redmecanica.cl/.well-known/mcp/server-card.json)

@@ -1,3 +1,15 @@
+AddType text/markdown .md
+AddType text/plain .txt
+
+<IfModule mod_headers.c>
+  # Descubrimiento para agentes (RFC 8288)
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  Header append Vary Accept
+</IfModule>
+
+# Páginas inexistentes: estado 404 real, mostrando la pantalla de la app
+ErrorDocument 404 /index.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -5,8 +17,19 @@
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^(.*)$ https://redmecanica.cl/$1 [R=301,L]
+
+  # Markdown para agentes que lo piden en la portada
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteRule ^$ /index.md [L]
+
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Rutas de la app (SPA). Cualquier otra devuelve 404.
+  RewriteRule ^$ /index.html [L]
+  RewriteRule ^(search|solicitar|servicio|unete|blog|pricing|how-it-works|about|contact|faq|help|stories|benefits|terms|privacy|admin|profile|provider-dashboard|onboarding|payment|triage|restablecer|proveedor|mecanicos|talleres|gruas|electricos|vulcanizaciones|hojalateria|climatizacion|detailing)(/.*)?$ /index.html [L]
+  # Páginas programáticas: servicio-en-comuna
+  RewriteRule ^[a-z-]+-en-[a-z-]+/?$ /index.html [L]
 </IfModule>

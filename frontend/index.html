@@ -18,6 +18,9 @@
     <meta name="keywords" content="marketplace automotriz Chile, buscar mecánico por comuna, talleres en mi comuna, grúas Chile, vulcanización, eléctrico automotriz, directorio automotriz gratuito" />
     <meta name="author" content="RedMecánica" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://redmecanica.cl/" />
+    <link rel="alternate" type="text/markdown" href="https://redmecanica.cl/index.md" />
+    <link rel="describedby" type="text/plain" href="https://redmecanica.cl/llms.txt" />
     
     <!-- Google AdSense Account Verification -->
     <meta name="google-adsense-account" content="ca-pub-8488238206685791" />
@@ -87,6 +90,58 @@
         }
       })();
     </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://redmecanica.cl/#organization",
+          "name": "RedMecánica",
+          "url": "https://redmecanica.cl/",
+          "logo": "https://redmecanica.cl/favicon.svg",
+          "description": "Marketplace automotriz de Chile: mecánicos a domicilio, talleres, grúas y más. Contacto directo y gratis.",
+          "email": "contacto@redmecanica.cl",
+          "telephone": "+56983414730",
+          "areaServed": { "@type": "Country", "name": "Chile" },
+          "contactPoint": [{
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "contacto@redmecanica.cl",
+            "telephone": "+56983414730",
+            "availableLanguage": "es"
+          }],
+          "sameAs": [
+            "https://facebook.com/redmecanicacl",
+            "https://twitter.com/redmecanicacl",
+            "https://instagram.com/redmecanicacl"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://redmecanica.cl/#website",
+          "url": "https://redmecanica.cl/",
+          "name": "RedMecánica",
+          "inLanguage": "es-CL",
+          "publisher": { "@id": "https://redmecanica.cl/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://redmecanica.cl/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://redmecanica.cl/#webpage",
+          "url": "https://redmecanica.cl/",
+          "name": "RedMecánica — Marketplace automotriz de Chile",
+          "isPartOf": { "@id": "https://redmecanica.cl/#website" },
+          "about": { "@id": "https://redmecanica.cl/#organization" },
+          "inLanguage": "es-CL"
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="bg-gray-100">
     <style>
@@ -105,10 +160,14 @@
         <div class="skeleton-logo"></div>
       </div>
       <div class="skeleton-hero animate-pulse">
-        <div class="skeleton-title"></div>
+        <h1 class="skeleton-title" style="color:#fff;font-size:28px;font-weight:800;height:auto;background:none;width:auto;text-align:center">RedMecánica: prestadores automotrices en tu comuna</h1>
         <div class="skeleton-subtitle"></div>
         <div class="skeleton-search"></div>
       </div>
+      <nav aria-label="Información de RedMecánica" style="text-align:center;padding:16px;font-size:14px">
+        <a href="/about">Sobre nosotros</a> · <a href="/contact">Contacto</a> · <a href="/terms">Términos y condiciones</a> · <a href="/privacy">Política de privacidad</a> ·
+        <a href="mailto:contacto@redmecanica.cl">contacto@redmecanica.cl</a> · <a href="tel:+56983414730">+56 9 8341 4730</a>
+      </nav>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
